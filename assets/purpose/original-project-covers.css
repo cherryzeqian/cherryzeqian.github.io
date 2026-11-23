@@ -1,0 +1,25 @@
+/* Original cover artwork, resized as compositions rather than cropped screenshots. */
+.project .project-visual.original-cover{position:relative;container-type:inline-size;padding:0;overflow:hidden;background:var(--original-bg);color:var(--original-ink)}
+.original-tencent{--original-bg:#e5dcae;--original-ink:#29231f}
+.original-vibesync{--original-bg:#000;--original-ink:#38d8dc}
+.original-nextbit{--original-bg:#dce1d5;--original-ink:#3c493c}
+.original-penny{--original-bg:#e5cecc;--original-ink:#633d46}
+.original-cover .cover-heading{position:absolute;inset:5% 6% auto;z-index:2;display:flex;align-items:start;justify-content:space-between;gap:3%}
+.original-cover .cover-name{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:12cqw;line-height:.94;letter-spacing:-.065em;color:var(--original-ink)}
+.original-cover .tiny{font-family:Arial,Helvetica,sans-serif;font-size:clamp(7px,1.75cqw,11px);line-height:1.65;letter-spacing:.12em;text-align:right;color:var(--original-ink);max-width:43%}
+.original-cover .cover-name sup{font:400 2.6cqw/1 Arial,sans-serif;position:relative;top:-1.6em;margin-left:.5em}
+.original-cover .art-caption{position:absolute;left:6%;bottom:4.5%;max-width:73%;font:400 clamp(7px,1.8cqw,11px)/1.5 Arial,Helvetica,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#292b27}
+.original-cover .open-circle{position:absolute;right:5%;bottom:3.5%;width:7cqw;height:7cqw;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font:400 5cqw/1 Arial,sans-serif;color:var(--original-ink);opacity:.7}
+.project .project-visual.original-cover img,.project:nth-child(4) .project-visual.original-cover img{display:block;position:absolute;width:auto;height:auto;max-width:none;object-fit:contain;transform:none;filter:none;transition:transform .4s ease}
+.original-cover .tencent-device{position:absolute;top:25%;left:6%;width:88%;aspect-ratio:463.729/439.759;transition:transform .4s ease}
+.project .project-visual.original-cover .tencent-device-shadow{inset:0;width:100%;height:100%;object-fit:contain;opacity:.7}
+.project .project-visual.original-cover .tencent-device-frame{top:0;left:5.75%;width:94.25%;height:96.66%;object-fit:contain}
+.project .project-visual.original-cover .tencent-device-screen{top:.6%;left:7.21%;width:82.16%;height:69.93%;object-fit:fill}
+.project .project-visual.original-cover.original-vibesync>img{top:25%;left:1%;width:98%;height:65%;object-fit:contain}
+.original-vibesync .art-caption,.original-vibesync .tiny{color:#fff}
+.project .project-visual.original-cover.original-nextbit>img{top:27%;left:12%;width:76%;height:64%;object-fit:contain}
+.original-cover .phones{position:absolute;inset:28% 6% 16%;display:flex;align-items:center;justify-content:center;gap:7%}
+.project:nth-child(4) .original-cover .phones img{position:relative;width:43%;height:auto;max-height:100%;object-fit:contain;filter:drop-shadow(5px 12px 10px #743f3426)}
+.project:nth-child(4) .original-cover .phones .phone-one{transform:rotate(-7deg) translateY(4%)}
+.project:nth-child(4) .original-cover .phones .phone-two{transform:rotate(7deg) translateY(-3%)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.project:hover .original-cover .tencent-device{transform:translateY(-4px)}.project:hover .original-vibesync>img,.project:hover .original-nextbit>img{transform:translateY(-4px)}.project:nth-child(4):hover .original-cover .phones .phone-one{transform:rotate(-5deg) translateY(2%)}.project:nth-child(4):hover .original-cover .phones .phone-two{transform:rotate(5deg) translateY(-5%)}}

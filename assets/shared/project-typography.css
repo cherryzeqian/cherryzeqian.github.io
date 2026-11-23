@@ -1,0 +1,20 @@
+/* Shared body typography for the four current project case studies.
+   Raleway is hosted locally under the accompanying SIL Open Font License. */
+@font-face{font-family:Raleway;font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/raleway/raleway-regular.ttf') format('truetype')}
+@font-face{font-family:Raleway;font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/raleway/raleway-medium.ttf') format('truetype')}
+body{--sans:Raleway,Arial,Helvetica,sans-serif;font-family:var(--sans)}
+/* Some case studies set individual paragraph and caption faces. Override those
+   consistently while protecting headings, their children, and the wordmark. */
+:where(p,li,dt,dd,figcaption,cite,label,input,textarea,select,button,nav,footer,a,small,th,td,summary,span,strong,em,b,i,blockquote):not(:where(h1,h2,h3,h4,h5,h6,h1 *,h2 *,h3 *,h4 *,h5 *,h6 *,.portfolio-brand,.portfolio-brand *)){
+  font-family:Raleway,Arial,Helvetica,sans-serif!important;
+}
+
+/* One title family across the portfolio; body copy remains Raleway. */
+h1,h2,h3,h4,h5,h6{
+  font-family:'Arial Black','Helvetica Neue',Arial,sans-serif;
+  font-weight:900;
+  font-style:normal;
+  line-height:1.12;
+  overflow-wrap:break-word;
+}
+:is(h1,h2,h3,h4,h5,h6) :is(em,strong,span,a){font-family:inherit;font-weight:inherit;font-style:normal}
