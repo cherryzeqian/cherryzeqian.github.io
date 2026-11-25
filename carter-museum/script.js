@@ -1,0 +1,120 @@
+(() => {
+  'use strict';
+  const tabs = [...document.querySelectorAll('[data-floor]')];
+  const tabList = document.querySelector('.floor-tabs');
+  if (tabs.length && tabList) {
+    document.documentElement.classList.add('js');
+    tabList.hidden = false;
+    function updateTabOrientation() {
+      tabList.setAttribute('aria-orientation', getComputedStyle(tabList).flexDirection === 'column' ? 'vertical' : 'horizontal');
+    }
+    updateTabOrientation();
+    addEventListener('resize', updateTabOrientation);
+    function selectTab(tab, focus = false) {
+      tabs.forEach(item => {
+        const selected = item === tab;
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+        const panel = document.getElementById(item.getAttribute('aria-controls'));
+        if (panel) {
+          panel.hidden = !selected;
+          panel.setAttribute('role', 'tabpanel');
+          panel.setAttribute('aria-labelledby', item.id);
+          panel.tabIndex = 0;
+        }
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', event => {
+        let next;
+        const vertical = tabList.getAttribute('aria-orientation') === 'vertical';
+        if (event.key === 'ArrowRight' || (vertical && event.key === 'ArrowDown')) next = (index + 1) % tabs.length;
+        if (event.key === 'ArrowLeft' || (vertical && event.key === 'ArrowUp')) next = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = tabs.length - 1;
+        if (next !== undefined) { event.preventDefault(); selectTab(tabs[next], true); }
+      });
+    });
+    selectTab(tabs[0]);
+    // The handoff specimen performs the behavior described beside it.
+    document.getElementById('focus-example')?.addEventListener('click', () => {
+      selectTab(tabs[0]);
+      tabs[0].scrollIntoView({ block: 'center', behavior: 'instant' });
+      tabs[0].focus({ preventScroll: true });
+    });
+  }
+  const chapterNavigation = document.querySelector('.chapter-nav');
+  const chapterList = document.querySelector('.chapter-links');
+  const contentsToggle = document.querySelector('.contents-toggle');
+  const compactContents = matchMedia('(max-width: 1100px)');
+  function setContentsOpen(open) {
+    if (!chapterList || !contentsToggle) return;
+    chapterList.hidden = !open;
+    contentsToggle.setAttribute('aria-expanded', String(open));
+    contentsToggle.textContent = open ? 'Hide contents' : 'Show contents';
+  }
+  function syncContents() {
+    if (!chapterList || !contentsToggle) return;
+    contentsToggle.hidden = !compactContents.matches;
+    setContentsOpen(!compactContents.matches || chapterList.contains(document.activeElement));
+  }
+  syncContents();
+  compactContents.addEventListener('change', syncContents);
+  contentsToggle?.addEventListener('click', () => setContentsOpen(chapterList.hidden));
+  chapterNavigation?.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && compactContents.matches && !chapterList.hidden) {
+      event.preventDefault();
+      setContentsOpen(false);
+      contentsToggle.focus();
+    }
+  });
+  const chapterLinks = [...document.querySelectorAll('.chapter-links a')];
+  for (const link of chapterLinks) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      const heading = document.querySelector(link.getAttribute('href'))?.querySelector('h2');
+      if (compactContents.matches) setContentsOpen(false);
+      if (heading) requestAnimationFrame(() => { heading.tabIndex = -1; heading.focus({ preventScroll: true }); });
+    });
+  }
+  function updateNavigationOffset() {
+    if (!chapterNavigation) return;
+    const sticky = getComputedStyle(chapterNavigation).position === 'sticky';
+    document.documentElement.style.setProperty('--chapter-offset', (sticky ? chapterNavigation.getBoundingClientRect().height + 24 : 24) + 'px');
+  }
+  if (chapterNavigation && 'ResizeObserver' in window) new ResizeObserver(updateNavigationOffset).observe(chapterNavigation);
+  addEventListener('resize', updateNavigationOffset);
+  updateNavigationOffset();
+  document.addEventListener('focusin', event => {
+    const element = event.target;
+    if (!chapterNavigation || chapterNavigation.contains(element) || getComputedStyle(chapterNavigation).position !== 'sticky') return;
+    const nav = chapterNavigation.getBoundingClientRect();
+    const box = element.getBoundingClientRect();
+    if (nav.top <= 1 && box.top < nav.bottom + 12 && box.bottom > nav.top) scrollBy({ top: box.top - nav.bottom - 12, behavior: 'instant' });
+  });
+  const sections = chapterLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const progress = document.querySelector('.reading-progress');
+  let scheduled = false;
+  function updateReadingState() {
+    const reference = Math.min(180, innerHeight * .25);
+    let current = null;
+    for (const section of sections) if (section.getBoundingClientRect().top <= reference) current = section.id;
+    for (const link of chapterLinks) {
+      if (link.getAttribute('href') === '#' + current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    if (progress) {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progress.style.width = (max > 0 ? Math.min(100, Math.max(0, scrollY / max * 100)) : 0) + '%';
+    }
+    scheduled = false;
+  }
+  function scheduleUpdate() { if (!scheduled) { scheduled = true; requestAnimationFrame(updateReadingState); } }
+  addEventListener('scroll', scheduleUpdate, { passive: true });
+  addEventListener('resize', scheduleUpdate);
+  updateReadingState();
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+})();

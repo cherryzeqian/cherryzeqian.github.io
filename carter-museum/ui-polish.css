@@ -1,0 +1,135 @@
+/* Carter case-study polish. Direction: warm, exact, human; real maps carry color.
+   Unslop method by Damir Sokolovsky (@heydamir), CC BY 4.0:
+   https://heydamir.design/unslop
+   Existing museum designs and accessibility behavior are retained. */
+
+/* 1. Spacing: consistent editorial rhythm and a shared left edge. */
+.hero{padding-block:3rem 4rem}
+.hero-grid{grid-template-columns:1.1fr 1fr;gap:4rem;align-items:center}
+.project-meta{margin-top:3rem;padding-top:1.5rem;gap:2rem}
+.chapter{padding-block:6rem}
+.section-head{margin-bottom:3rem;max-width:56rem}
+.section-head>.kicker{margin-bottom:1.5rem}
+.section-head>p:last-child{margin-top:1.5rem;max-width:62ch}
+.two-columns,.research-bottom{gap:4rem}
+.challenge-copy{margin-bottom:3rem}
+.research-bottom{margin-top:3rem;padding-top:2rem}
+.map-reasoning{margin-bottom:3rem}
+.map-reasoning>p{max-width:68ch}
+.map-decision-list article{gap:4rem;padding-block:2rem}
+.map-validation{gap:4rem;margin-top:3rem}
+.handoff-grid{gap:4rem}
+.handoff-copy{gap:2rem}
+.responsive-notes{margin-top:3rem}
+.outcome-note{margin-block:3rem 2rem;padding-block:2rem}
+.sources-section{padding-block:4rem 3rem}
+
+/* 2. Color: the paper and existing ink do the surrounding work. */
+.design-chapter{background:var(--paper)}
+.responsive-chapter{background:var(--paper)}
+.reflection-chapter{background:#ebe7dd}
+.causal-row .observation{background:#ebe7dd}
+.causal-row .consequence{background:transparent}
+.causal-row .response{background:transparent}
+.causal-row .accent-outline{background:transparent;border-color:#60746b}
+.content-finding>span,.outcome-note>span{color:var(--muted)}
+.reading-progress{background:var(--teal);transform-origin:left}
+
+/* 3–5. Quiet labels and measured type; never shrink the readable body scale. */
+h1,h2,h3,h4,h5{font-weight:500}
+.hero h1{font-size:clamp(3.25rem,5.25vw,4.75rem);font-weight:500;line-height:1.12;letter-spacing:-.02em}
+.hero h1 span:after{height:.08em;bottom:.025em}
+.hero-lead{font-size:clamp(1.25rem,1.7vw,1.5rem);line-height:1.5;max-width:31ch;margin-top:2rem}
+.hero-description{font-size:1.125rem;line-height:1.7;margin-top:1.5rem}
+.hero .button{margin-top:2rem}
+h2{font-size:clamp(2.25rem,3.6vw,3.25rem);font-weight:500;line-height:1.2;letter-spacing:-.015em}
+h3{font-weight:500;letter-spacing:0;line-height:1.35}
+h4{font-weight:500;letter-spacing:0;line-height:1.4}
+.design-question{font-weight:500;line-height:1.35}
+.chapter-title,.causal-row .mobile-label,.floor-experience .location-list>.prototype-kicker{font-weight:500}
+.map-reasoning>h3{font-size:1.75rem;font-weight:500}
+.map-decision-list strong,.prototype-task strong{font-weight:600}
+.step-dot,.task-step,.location-number,.floor-marker{font-variant-numeric:tabular-nums}
+.map-decision-list .kicker,.kicker,.prototype-kicker{letter-spacing:0}
+.map-task-path h4,.decision-question h4{font-weight:500}
+.map-validation h3{font-weight:500}
+.two-columns h3,.research-bottom h3,.handoff-copy h3{margin-bottom:1rem}
+.reflection-columns p+h3{margin-top:2rem}
+
+/* 6–7. Fewer nested frames; boundaries stay where they explain a diagram. */
+.planning-diagram{background:transparent;padding:2rem 0;border-block:1px solid var(--line)}
+.step-rail{gap:2rem;margin-top:2rem}
+.step-rail>li:before{width:calc(100% + 2rem - 56px)}
+.step-rail .scope-note{padding-top:1.5rem}
+.causal-diagram{gap:2rem}
+.causal-row>div{padding:1.5rem;border-radius:0}
+.causal-row .consequence{border:0;border-top:1px solid #60746b}
+.causal-row .response{border:0;border-top:2px solid var(--teal)}
+.causal-row .mobile-label{margin-bottom:1rem;color:var(--muted)}
+.causal-row .response p{font-size:1.25rem;font-weight:500}
+.floor-experience.prototype{border:0;border-radius:0;background:transparent}
+.floor-experience .prototype-bar{padding:1rem 0;border-top:1px solid var(--line);border-bottom:0;color:var(--muted)}
+.floor-experience .prototype-status{border:0;padding:0;color:var(--muted);border-radius:0}
+.responsive-diagram{border:0;border-block:1px solid var(--line);background:transparent;padding:2rem 0}
+.layout-model{border:0;border-radius:0;background:#ebe7dd;padding:1.5rem;gap:1rem}
+.layout-model>div{border-radius:4px}
+.claim-flow{background:transparent;padding:2rem 0;border-block:1px solid var(--line);gap:1.5rem}
+.claim-input{border-radius:4px}
+.claim-result>div{border-radius:4px;padding:1.5rem}
+.annotation-card{background:#ebe7dd;color:var(--ink);padding:2rem}
+.annotation-card :is(.annotation-label,dt,.annotation-note){color:var(--muted)}
+.annotation-card dd{color:var(--ink)}
+.annotation-card .annotation-note{border-bottom-color:#a8b7af;padding-bottom:1.5rem}
+.annotation-card .focus-demo button{background:var(--teal);color:#fff;border:2px solid #fff;border-radius:4px;box-shadow:0 0 0 2px var(--teal),0 0 0 4px #ebe7dd,0 0 0 6px var(--accent)}
+.annotation-card :is(button,a):focus-visible{outline:3px solid var(--accent);outline-offset:10px}
+.sources-list{display:grid;grid-template-columns:1fr 1fr;column-gap:3rem;row-gap:.5rem;margin-block:2rem}
+.sources-list a{min-height:48px}
+
+/* 8–9. Keep the original photograph and museum maps; remove decorative movement. */
+.hero-image>img{transition:none}
+.hero-image:hover>img{transform:none}
+.button:hover,.button:active{transform:none}
+.button:hover{background:#e8e2d6;color:var(--ink)}
+.chapter-links a:after{transition:none}
+
+@media(max-width:1100px){
+ .hero-grid{gap:2rem}
+ .two-columns,.research-bottom,.map-validation,.handoff-grid{gap:2rem}
+ .map-decision-list article{gap:2rem}
+ .causal-row{gap:0}
+ .causal-row>div{padding:1.5rem}
+ .causal-row .connector{margin-left:1.5rem}
+ .claim-flow{padding:2rem 0}
+}
+@media(max-width:800px){
+ .hero-grid{gap:2rem}
+ .hero h1{font-size:clamp(2.75rem,5.5vw,3.5rem)}
+ .chapter{padding-block:4rem}
+ .section-head{margin-bottom:2rem}
+ .map-task-path{padding-block:1.5rem;gap:1.5rem}
+ .map-decision-list article{gap:1rem}
+ .map-validation{gap:2rem}
+ .sources-list{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .hero{padding-block:1.5rem 3rem}
+ .hero-grid{grid-template-columns:1fr}
+ .hero h1{font-size:clamp(2.75rem,10.5vw,3.5rem)}
+ .hero-lead{font-size:1.375rem;margin-top:1.5rem}
+ .hero-description{font-size:1.125rem;margin-top:1.5rem}
+ .hero .button{margin-top:1.5rem}
+ .project-meta{margin-top:2rem;gap:1.5rem}
+ h2{font-size:clamp(2.125rem,8.5vw,2.75rem)}
+ .step-rail{display:block}
+ .step-rail>li:before{width:2px}
+ .planning-diagram,.responsive-diagram{padding-block:1.5rem}
+ .annotation-card{padding:1.5rem}
+ .annotation-card dl>div{grid-template-columns:1fr}
+ .claim-flow{padding-block:1.5rem}
+ .sources-section{padding-block:3rem 2rem}
+}
+@media(forced-colors:active){
+ .annotation-card .focus-demo button{background:ButtonFace;color:ButtonText;border-color:ButtonText;box-shadow:none}
+ .annotation-card :is(button,a):focus-visible{outline-color:Highlight}
+ .causal-row .response{border-color:CanvasText}
+}

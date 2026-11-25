@@ -1,0 +1,24 @@
+.proposal-definition{max-width:68ch;margin-bottom:2.5rem}
+.proposal-definition p{font-size:1.25rem;line-height:1.7}
+.proposal-placement{padding:1.75rem;background:#edf4f7;margin:0 0 2.5rem;font-family:Arial,Helvetica,sans-serif}
+.proposal-placement h3{font-size:1.25rem;margin-bottom:1.5rem}
+.proposal-placement ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem}
+.proposal-placement li{padding:1.25rem 0;border-top:1px solid #607783;min-width:0;display:flex;flex-direction:column;gap:.75rem;font-size:1.125rem;line-height:1.5}
+.proposal-placement li.placement-added{border-top:3px solid #245a70;color:#245a70}
+.placement-type{font-size:1rem;color:#43535b;line-height:1.5}
+.proposal-placement strong{font-weight:600}
+.proposal-placement figcaption{margin-top:1rem}
+.proposal-use{margin-bottom:2.5rem}
+.proposal-use>h3{margin-bottom:1.5rem}
+.proposal-use ol{list-style:none;counter-reset:use-step;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;padding:0;margin:0}
+.proposal-use li{position:relative;counter-increment:use-step;padding:0 0 0 2.5rem;min-width:0}
+.proposal-use li:before{content:counter(use-step);position:absolute;left:0;top:0;color:#245a70;font:400 1.25rem/1.5 Arial,Helvetica,sans-serif}
+.proposal-use h4{font-size:1.125rem;font-weight:600;line-height:1.5;margin-bottom:.5rem}
+.proposal-use p{font-size:1rem;line-height:1.7;font-family:Arial,Helvetica,sans-serif}
+.proposal-example{border-block:1px solid #b7c9d1;padding:1.5rem 0;margin-bottom:1.5rem;max-width:75ch}
+.proposal-example h3{font-size:1.25rem;margin-bottom:.75rem}
+.proposal-example p{font-size:1.125rem;line-height:1.7}
+.proposal-takeaway{margin-top:2rem;max-width:72ch}
+.proposal-takeaway h3{font-size:1.25rem}
+.proposal-takeaway p{font-size:1.125rem;line-height:1.7}
+@media(max-width:720px){.proposal-definition p{font-size:1.125rem}.proposal-placement{padding:1.5rem}.proposal-placement ol,.proposal-use ol{grid-template-columns:1fr;gap:1.25rem}.proposal-placement li{padding-block:1rem}.proposal-use li{padding-left:2rem}}

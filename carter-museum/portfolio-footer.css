@@ -1,0 +1,8 @@
+/* Footer navigation matches the portfolio’s current case studies. */
+@font-face{font-family:Raleway;font-style:normal;font-weight:400;font-display:swap;src:url('assets/raleway-regular.ttf') format('truetype')}
+#portfolio-footer{width:min(1320px,calc(100% - 112px));margin:0 auto;display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:space-between;align-items:stretch;gap:0;padding:40px 0 65px;border:0;background:#f6f3eb;color:#302e29;font:400 14px/1.65 Raleway,Arial,Helvetica,sans-serif;min-height:0}
+#portfolio-footer a{display:block;align-self:auto;min-height:0;font:inherit;color:inherit;padding:0;text-decoration:underline;text-underline-offset:auto}
+#portfolio-footer a:focus-visible{outline:2px solid #892c35;outline-offset:5px}
+@media(max-width:1000px){#portfolio-footer{width:calc(100% - 64px)}}
+@media(max-width:650px){#portfolio-footer{width:calc(100% - 40px);gap:20px;font-size:12px}}
+@media print{#portfolio-footer{display:none}}
