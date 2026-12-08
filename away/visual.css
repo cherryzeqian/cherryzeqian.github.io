@@ -28,3 +28,9 @@
 
 /* Keep journey connectors transparent across the stage backgrounds. */
 .visual-journey li:not(:last-child)::after{background:transparent}
+
+/* Footer actions inherit the dark pill language of the Let's talk navigation. */
+.away-case .case-footer a.action-button{justify-content:center;gap:12px;padding:12px 24px;min-height:48px;border:0;border-radius:999px;background:#20211e;color:#f6f3eb;font-family:Raleway,Arial,sans-serif;font-size:13px;font-weight:500;line-height:16px;box-shadow:none}
+.case-footer .action-arrow{display:none}.away-case .case-footer a.action-button::before{content:"";display:block;width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#f6f3eb}
+.away-case .case-footer a.action-button:hover{background:#efba45;color:#20211e;transform:translateY(-2px)}.away-case .case-footer a.action-button:hover::before{background:#20211e}.away-case .case-footer a.action-button:active{transform:translateY(0);box-shadow:none}.away-case .case-footer a.action-button:focus-visible{outline:3px solid #98651e;outline-offset:6px}
+@media(prefers-reduced-motion:reduce){.away-case .case-footer a.action-button:hover{transform:none}}
