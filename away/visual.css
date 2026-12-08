@@ -25,3 +25,6 @@
 .overall-delivery{grid-template-columns:1fr;gap:28px}.research-methods{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 30px}.research-methods li{padding-top:17px;border-top:1px solid var(--line);min-width:0}.research-methods h3{font-size:18px;letter-spacing:-.3px;line-height:1.3;margin:0 0 10px}.research-methods li>span{display:block;color:var(--red);font-size:12px;font-weight:500;line-height:1.6}.research-methods li>p{font-size:13px;line-height:1.65;margin-top:10px}.overall-delivery>div:last-child{padding-top:24px;border-top:1px solid var(--line)}
 @media(max-width:900px){.research-methods{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){.research-methods{grid-template-columns:1fr;gap:22px}.research-methods h3{font-size:19px}.research-methods li>span{font-size:13px}.research-methods li>p{font-size:14px}}
+
+/* Keep journey connectors transparent across the stage backgrounds. */
+.visual-journey li:not(:last-child)::after{background:transparent}
