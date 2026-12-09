@@ -74,39 +74,42 @@
 .away-case #purchase .content-box-title{color:#edcbd3}
 @media(max-width:600px){.away-case .content-note,.away-case .content-artifact{padding:22px 20px;margin:24px 0}.away-case .content-box-title{font-size:16px}.away-case .content-note p{font-size:14px;line-height:1.8}.away-case .content-artifact{padding:18px 14px}}
 /* Diagram surfaces: distinguish context, proposal and refinement. */
-.away-case{--diagram-ink:#262923;--diagram-muted:#474c43;--diagram-sage:#e0e7db;--diagram-white:#fffdf9}
-.away-case .support-route{background:var(--diagram-sage);color:var(--diagram-ink);border:1px solid #b8c2ae}
+.away-case{--diagram-ink:#292929;--diagram-muted:#474747;--diagram-surface:#ffffff;--diagram-white:#ffffff}
+.away-case .support-route{background:var(--diagram-surface);color:var(--diagram-ink);border:1px solid #cececa}
 .away-case .support-route span{color:var(--diagram-ink);font-weight:500}
-.away-case .support-route span+span{border-color:#b8c2ae}
-.away-case .guide-after{background:#dfe5dc}
-.away-case .choice-prototype{background:var(--diagram-white);border:1px solid #b1bba8}
+.away-case .support-route span+span{border-color:#cececa}
+.away-case .guide-after{background:#ffffff}
+.away-case .choice-prototype{background:var(--diagram-white);border:1px solid #cececa}
 .away-case .choice-prototype .scene-title,.away-case .choice-prototype dd{color:var(--diagram-ink)}
 .away-case .choice-prototype dt{color:#5c1930;font-weight:600}
-.away-case .pairing-object{background:#e3e7e6;border:1px solid #bcc6c1}
+.away-case .pairing-object{background:#ffffff;border:1px solid #cececa}
 .away-case .pairing-object>strong{color:var(--diagram-ink);font-weight:600}
 .away-case .object-note{color:var(--diagram-muted);font-size:12px}
 .away-case .fit-information>div>span{color:var(--diagram-muted)}
 .away-case .old-ui{background:#eeede9;border-color:#b9b9b0}
-.away-case .new-ui{background:var(--diagram-sage);border:1px solid #b8c2ae}
+.away-case .new-ui{background:var(--diagram-surface);border:1px solid #cececa}
 .away-case .new-ui>div{background:var(--diagram-white)}
 .away-case .iteration-ui>strong,.away-case .iteration-ui>div>span{color:var(--diagram-ink)}
 .away-case .iteration-ui>div>b{font-weight:600}
 .away-case .iteration-ui>div>span{font-size:14px;line-height:1.7}
 .away-case .metric-refocus>div:first-child{background:#eeede9}
-.away-case .metric-refocus>div+div{background:var(--diagram-sage);border-left-color:#4e6044}
+.away-case .metric-refocus>div+div{background:var(--diagram-surface);border-left-color:var(--red)}
 .away-case .metric-refocus small{color:var(--diagram-muted);font-size:12px}
 .away-case .content-note{background:var(--diagram-white);border-color:#c5c3b9;border-left-color:var(--red)}
 .away-case .content-note p{color:var(--diagram-ink)}
-.away-case .content-artifact{background:#eceee8;border-color:#c2c8ba}
-.away-case .content-artifact figcaption{color:#41483d;font-size:13px}
-.away-case .bar-track{background:#dce1d5}
+.away-case .content-artifact{background:#ffffff;border-color:#cececa}
+.away-case .content-artifact figcaption{color:#414141;font-size:13px}
+.away-case .bar-track{background:#e4e4e1}
 .away-case .scene-stat,.away-case .scene-note{color:var(--diagram-muted)}
-.away-case #purchase .content-note{background:#34372f}
-.away-case #purchase .content-note p{color:#f6f3eb}
-.away-case #purchase .content-artifact{background:#3b4137}
-.away-case #purchase .content-artifact figcaption{color:#e0e6d8}
-.away-case #purchase .mini-phone{background:#fffdf9}
-.away-case #purchase .muted-cta{background:#d5d9cf;color:#262923}
+.away-case #purchase .content-note{background:#ffffff;border-color:#cececa;border-left-color:var(--red)}
+.away-case #purchase .content-note p{color:#292929}
+.away-case #purchase .content-artifact{background:#ffffff;border-color:#cececa}
+.away-case #purchase .content-artifact figcaption{color:#414141}
+.away-case #purchase .mini-phone{background:#ffffff}
+.away-case #purchase .muted-cta{background:#ddddda;color:#292929}
 .away-case #purchase .phone-comparison figcaption{font-size:12px;color:#e0e6d8}
-.away-case #purchase .optional-label{color:#42483c;font-size:9px}
+.away-case #purchase .optional-label{color:#424242;font-size:9px}
 @media(max-width:600px){.away-case .content-artifact figcaption{font-size:12px}.away-case .iteration-ui>div>span{font-size:14px}.away-case #purchase .phone-comparison figcaption{font-size:11px}.away-case #purchase .optional-label{font-size:9px}.away-case .object-note{font-size:11px}}
+
+.away-case{--editorial-dark:#292929}
+.away-case #purchase .content-box-title{color:var(--red)}
