@@ -56,3 +56,20 @@
 .away-case a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
 .away-case #purchase a:focus-visible{outline-color:#e4bdc6}
 .away-case .supporting-recommendation>p.source{color:var(--ink)}
+
+/* Always-visible research notes and original concepts. */
+.away-case .content-note,.away-case .content-artifact{border:1px solid #c9bcb3;background:#f0eae0;padding:28px 32px;margin:26px 0;min-width:0}
+.away-case .content-note{border-left:3px solid var(--red)}
+.away-case .content-box-title{font-family:inherit;font-weight:600;font-size:16px;line-height:1.5;letter-spacing:0;color:var(--red);margin:0 0 14px;text-transform:none}
+.away-case .content-note .detail-copy,.away-case .content-artifact .detail-copy{padding:0;margin:0;max-width:none}
+.away-case .content-note p{font-size:15px;line-height:1.85;margin:0;max-width:960px}
+.away-case .content-artifact{background:transparent;padding:26px}
+.away-case .content-artifact .slide-art{margin:0}
+.away-case .content-artifact .zoom-image{border:0}
+.away-case .content-artifact figcaption{margin-top:14px}
+.away-case .process-challenge>.content-note{grid-column:1/-1}
+.away-case .supporting-recommendation>.content-artifact{grid-column:1/-1;margin:16px 0 0}
+.away-case #purchase .content-note{border:1px solid #737369;border-left:3px solid #dcb9c2;background:#34372f}
+.away-case #purchase .content-artifact{border-color:#737369;background:transparent}
+.away-case #purchase .content-box-title{color:#edcbd3}
+@media(max-width:600px){.away-case .content-note,.away-case .content-artifact{padding:22px 20px;margin:24px 0}.away-case .content-box-title{font-size:16px}.away-case .content-note p{font-size:14px;line-height:1.8}.away-case .content-artifact{padding:18px 14px}}
