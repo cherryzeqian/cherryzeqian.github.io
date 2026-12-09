@@ -11,11 +11,14 @@
   let activeChapter = -1;
   function updateReadingProgress() {
     scheduled = false;
+    const viewportWidth = document.documentElement.clientWidth;
+    const viewportValue = viewportWidth + 'px';
+    if (chapterNav.style.getPropertyValue('--reading-viewport-width') !== viewportValue) chapterNav.style.setProperty('--reading-viewport-width', viewportValue);
     const distance = Math.max(0, document.documentElement.scrollHeight - innerHeight);
     const percent = distance ? Math.min(100, Math.max(0, scrollY / distance * 100)) : 100;
     readingProgress.value = percent;
     readingPercent.textContent = Math.round(percent) + '%';
-    const offset = Math.max(128, chapterNav.offsetHeight + 28);
+    const offset = Math.max(144, chapterNav.offsetHeight + 28);
     let nextChapter = -1;
     chapters.forEach((section, index) => {
       if (section && section.getBoundingClientRect().top <= offset) nextChapter = index;
@@ -33,7 +36,7 @@
         const linkRect = link.getBoundingClientRect();
         const trackRect = chapterTrack.getBoundingClientRect();
         if (linkRect.left < trackRect.left || linkRect.right > trackRect.right) {
-          chapterTrack.scrollLeft += linkRect.left - trackRect.left - (chapterTrack.clientWidth - linkRect.width) / 2;
+          chapterTrack.scrollLeft += linkRect.left - trackRect.left;
         }
       }
     }
