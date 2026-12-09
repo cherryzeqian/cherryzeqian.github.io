@@ -113,3 +113,21 @@
 
 .away-case{--editorial-dark:#292929}
 .away-case #purchase .content-box-title{color:var(--red)}
+
+/* Reading progress: quiet wine line plus a persistent chapter navigator. */
+html{scroll-padding-top:118px}
+.reading-progress{appearance:none;-webkit-appearance:none;position:fixed;inset:0 0 auto;width:100%;height:4px;z-index:200;border:0;background:#e5e1da;color:#721d34;pointer-events:none}
+.reading-progress::-webkit-progress-bar{background:#e5e1da}
+.reading-progress::-webkit-progress-value{background:#721d34}
+.reading-progress::-moz-progress-bar{background:#721d34}
+.away-case .chapter-nav{position:sticky;top:4px;z-index:30;display:block;background:#ffffff;border:1px solid #d7d0c8;padding:14px 20px 10px;margin-top:30px}
+.reading-status{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:11px;line-height:1.5;color:#625b54;margin-bottom:4px}
+.reading-status strong{font-weight:600;color:#721d34;margin-left:8px}
+#reading-percent{font-variant-numeric:tabular-nums;color:#721d34;font-weight:600}
+.chapter-links{display:flex;justify-content:space-between;gap:16px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#bba7ad transparent}
+.away-case .chapter-nav .chapter-links a{display:flex;flex-shrink:0;align-items:center;min-height:40px;white-space:nowrap;font-size:11px;text-decoration:none;border-bottom:2px solid transparent;color:#514d47}
+.away-case .chapter-nav .chapter-links a:hover{color:#721d34}
+.away-case .chapter-nav .chapter-links a[aria-current="location"]{color:#721d34;border-bottom-color:#721d34;font-weight:600}
+.away-case .chapter-nav .chapter-links a:focus-visible{outline-offset:-3px}
+@media(max-width:820px){.away-case .chapter-nav{padding:12px 14px 8px}.chapter-links{gap:22px}.away-case .chapter-nav .chapter-links a{font-size:12px}.reading-status{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
