@@ -1,0 +1,105 @@
+/* Review guidance: unslop by Damir Sokolovsky, CC BY 4.0 (https://heydamir.design/unslop). */
+/* Carter story revision: approved editorial structure, original UI and charcoal scenes. */
+.story-revision main .cs-facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:28px}
+.story-revision main .cs-facts dd{font-size:15px;line-height:1.65}
+.story-revision main .ownership-overview{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px 36px;padding:32px 0 0;margin-top:32px;border-top:1px solid #d6d0c4;position:relative}
+.story-revision main .ownership-overview>span{position:absolute;top:0}
+.story-revision main .ownership-overview h2{font:600 18px/1.5 Raleway,Arial,sans-serif;letter-spacing:0;color:#015f7b;margin:0;grid-row:1/4}
+.story-revision main .ownership-overview p{font-size:16px;line-height:1.7;max-width:80ch;margin:0}
+.story-revision main .ownership-links{display:flex;flex-wrap:wrap;gap:12px}
+.story-revision main .ownership-overview .team-boundary{font-size:13px;color:#514d47}
+.story-revision main .story-scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;margin:0 0 48px}
+.story-revision main .story-scene .scene-copy{min-width:0}
+.story-revision main .story-scene .story-lead{font-size:21px;line-height:1.55;color:#232323;margin:0 0 24px;max-width:35ch}
+.story-revision main .story-scene .scene-copy>p:last-child{margin-bottom:0;color:#514d47}
+.story-revision main .story-illustration{margin:0;background:transparent;border:0;padding:0;min-width:0}
+.story-revision main .story-illustration img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;mix-blend-mode:multiply}
+.story-revision main .story-illustration figcaption{font:400 13px/1.65 Raleway,Arial,sans-serif;color:#514d47;margin-top:12px;padding:0;border:0}
+.story-revision main .planning-questions{margin:36px 0 48px}
+.story-revision main .planning-questions ol{gap:24px}
+.story-revision main .evidence-transition{margin:0}
+.story-revision main .research-methods{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;padding:32px;border:1px solid #d6d0c4;background:#fff;margin-bottom:48px}
+.story-revision main .research-methods h3{font:600 21px/1.35 Raleway,Arial,sans-serif;letter-spacing:0;margin:0 0 16px}
+.story-revision main .research-methods p{font-size:15px;line-height:1.75;color:#514d47}
+.story-revision main .research-methods dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.story-revision main .research-methods dl>div{padding-left:16px;border-left:2px solid #015f7b;min-width:0}
+.story-revision main .research-methods dt{font:600 15px/1.5 Raleway,Arial,sans-serif;margin-bottom:8px;color:#232323}
+.story-revision main .research-methods dd{font:400 14px/1.7 Raleway,Arial,sans-serif;color:#514d47}
+.story-revision main .finding-stories>article{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:24px 36px;padding:36px 0;border-top:1px solid #d6d0c4}
+.story-revision main .finding-stories>article:last-child{border-bottom:1px solid #d6d0c4}
+.story-revision main .finding-number{font:400 25px/1.4 Raleway,Arial,sans-serif;color:#015f7b;padding-top:28px}
+.story-revision main .finding-evidence h3{font-size:28px;margin:12px 0 20px}
+.story-revision main .finding-response{border-left:2px solid #015f7b;padding-left:28px}
+.story-revision main .finding-response h4{font:600 21px/1.4 Raleway,Arial,sans-serif;color:#232323;margin:12px 0 20px}
+.story-revision main .finding-stories p{font-size:15px;line-height:1.75}
+.story-revision main .finding-stories .evidence-label{font-size:11px;line-height:1.65;color:#015f7b}
+.story-revision main .survey-context{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 40px;padding:28px 32px;background:#fff;margin-top:48px;border:1px solid #d6d0c4}
+.story-revision main .survey-context h3{font:600 21px/1.4 Raleway,Arial,sans-serif;letter-spacing:0;margin:12px 0}
+.story-revision main .survey-context>div>p:not(.evidence-label){font-size:14px;color:#514d47}
+.story-revision main .survey-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.story-revision main .survey-stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:12px}
+.story-revision main .survey-stats dt{font:400 14px/1.6 Raleway,Arial,sans-serif;color:#514d47}
+.story-revision main .survey-stats dd{font:900 48px/1.1 'Arial Black',Arial,sans-serif;letter-spacing:-1.5px;color:#015f7b}
+.story-revision main .survey-context .survey-scope{grid-column:1/-1;font-size:13px;line-height:1.75;color:#514d47;max-width:110ch;padding-top:20px;border-top:1px solid #d6d0c4;margin:0}
+.story-revision main .survey-context>a{justify-self:start}
+.story-revision main .chapter-bridge{font:500 19px/1.65 Raleway,Arial,sans-serif;color:#015f7b;padding-left:24px;border-left:3px solid #015f7b;margin:48px 0 0;max-width:65ch}
+.story-revision main .story-scene--map{margin:28px 0 40px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.story-revision main .story-scene--map h3{font-size:30px;max-width:18ch;margin:0 0 24px}
+.story-revision main .device-video-presentation{margin:0 0 48px}
+.story-revision main .desktop-zoom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:0 0 32px;align-items:start}
+.story-revision main .desktop-zoom-grid>figure{margin:0;padding:0;background:none;border:0;min-width:0}
+.story-revision main .source-detail{position:relative;width:100%;overflow:hidden;border:1px solid #cececa;background:#fff}
+.story-revision main .source-detail img{position:absolute;top:0;height:auto;max-width:none;margin:0}
+.story-revision main .source-detail--floor{aspect-ratio:650/240}
+.story-revision main .source-detail--floor img{width:280.4615%;left:-7.6923%;transform:translateY(-53.9%)}
+.story-revision main .source-detail--status{aspect-ratio:950/350}
+.story-revision main .source-detail--status img{width:191.8947%;left:-85.7895%;transform:translateY(-56.58%)}
+.story-revision main .desktop-zoom-grid figcaption{margin-top:24px}
+.story-revision main .desktop-zoom-grid h3{font:600 21px/1.4 Raleway,Arial,sans-serif;letter-spacing:0;margin:0 0 12px}
+.story-revision main .desktop-zoom-grid p{font-size:15px;line-height:1.75;color:#514d47}
+.story-revision main .desktop-inspection{margin:0 0 40px;border:1px solid #cececa;background:#fff;padding:0}
+.story-revision main .desktop-inspection>summary{min-height:52px;padding:16px 24px;color:#015f7b;font-size:15px;font-weight:500;cursor:pointer}
+.story-revision main .desktop-inspection>.desktop-evidence{border:0;margin:0;padding:24px}
+.story-revision main .reading-example{padding:24px;margin:0 0 48px;background:#fff;border:1px solid #cececa}
+.story-revision main .reading-example>.content-box-title{font:600 18px/1.4 Raleway,Arial,sans-serif;margin:0 0 20px}
+.story-revision main .reading-example .proposal-journey{margin:0;padding:0;border:0;background:none}
+.story-revision main .reading-example .proposal-journey>h3{font:600 20px/1.4 Raleway,Arial,sans-serif;letter-spacing:0;margin:0 0 24px}
+.story-revision main .reading-example .guided-reading-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.story-revision main .reading-example .guided-reading-steps>li{min-width:0}
+.story-revision main .reading-example .journey-step-card{padding:0;border:0;background:none}
+.story-revision main .reading-example .journey-step-heading{gap:12px;align-items:center;margin:0 0 20px}
+.story-revision main .reading-example .journey-step-heading h4{font:600 16px/1.5 Raleway,Arial,sans-serif;margin:0}
+.story-revision main .reading-example .journey-step-number{width:32px;height:32px;min-width:32px;flex-basis:32px;font-size:13px}
+.story-revision main .reading-example .journey-step-body{padding:0}
+.story-revision main .reading-example .journey-step-body p{font-size:14px;line-height:1.7}
+.story-revision main .reading-example .number-reference{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid #aab8bc;background:#f6f3eb;min-height:80px}
+.story-revision main .reading-example .number-reference>span{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:#015f7b;color:#fff;font:600 14px/1 Raleway,Arial,sans-serif}
+.story-revision main .reading-example .number-reference>p{margin:0}
+.story-revision main .reading-example .journey-location{padding:16px;min-height:80px}
+.story-revision main .reading-example .journey-location h5{font:600 15px/1.5 Raleway,Arial,sans-serif;margin:0 0 8px}
+.story-revision main .reading-example .journey-transition{padding:12px 0;margin:8px 0 0;gap:8px}
+.story-revision main .reading-example .journey-transition-arrow{width:28px;height:28px;font-size:18px;transform:rotate(-90deg)}
+.story-revision main .reading-example .journey-transition-label{font-size:11px}
+.story-revision main .reading-example .journey-transition-line{display:none}
+.story-revision main .reading-example figcaption{font-size:13px;margin-top:16px}
+.story-revision main .mobile-design-chapter{padding:40px 0 0;margin:0 0 48px;border-top:1px solid #d6d0c4;background:transparent}
+.story-revision main .mobile-design-chapter .section-heading{margin:0 0 32px;max-width:780px}
+.story-revision main .mobile-design-chapter .section-heading h3{font:900 clamp(28px,3vw,40px)/1.15 'Arial Black',Arial,sans-serif;letter-spacing:-1.2px;margin:16px 0 24px}
+.story-revision main .mobile-design-chapter .story-lead{font-size:16px;line-height:1.75}
+.story-revision main .mobile-design-chapter .artifact-topline h4{font:600 18px/1.5 Raleway,Arial,sans-serif;margin:0;color:#015f7b}
+.story-revision main .annotation-rows{margin-top:40px}
+.story-revision main .keyboard-purpose{margin-top:48px}
+.story-revision main .delivery-summary{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px 40px;padding:28px 32px;background:#fff;border:1px solid #cececa;margin:0 0 40px}
+.story-revision main .delivery-summary>.evidence-label{grid-column:1/-1}
+.story-revision main .delivery-summary h3{font:600 24px/1.35 Raleway,Arial,sans-serif;letter-spacing:0;margin:0}
+.story-revision main .delivery-summary>p:last-child{font-size:15px;line-height:1.75;margin:0}
+.story-revision main .visual-partner-review>.wrap>.story-illustration{max-width:900px;margin:40px auto}
+.story-revision main .story-takeaway{display:block;border-top:1px solid #d6d0c4;padding:40px 0 0;margin-top:48px;background:none}
+.story-revision main .story-takeaway>.evidence-label{font-size:11px;color:#015f7b;margin:0 0 16px}
+.story-revision main .story-takeaway h3{font-size:34px;max-width:25ch;margin:0 0 24px}
+.story-revision main .story-takeaway p:last-child{font-size:18px;line-height:1.7;color:#232323;max-width:65ch;font-style:normal}
+.story-revision main .illustration-credit{font-size:12px;line-height:1.7;color:#514d47;margin-top:20px}
+@media(max-width:1100px){.story-revision main .cs-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.story-revision main .story-scene{gap:32px}.story-revision main .research-methods{gap:28px;padding:28px}.story-revision main .finding-stories>article{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr);gap:24px}.story-revision main .finding-response{padding-left:20px}}
+@media(max-width:800px){.story-revision main .ownership-overview{grid-template-columns:1fr;gap:16px}.story-revision main .ownership-overview h2{grid-row:auto}.story-revision main .story-scene,.story-revision main .story-scene--map{grid-template-columns:1fr;gap:24px}.story-revision main .story-scene .story-lead{max-width:none;font-size:19px}.story-revision main .story-illustration{max-width:650px;justify-self:center;width:100%}.story-revision main .research-methods{grid-template-columns:1fr}.story-revision main .finding-stories>article{grid-template-columns:36px minmax(0,1fr)}.story-revision main .finding-response{grid-column:2}.story-revision main .finding-number{padding-top:24px}.story-revision main .survey-context{grid-template-columns:1fr;padding:24px}.story-revision main .survey-stats{max-width:550px}.story-revision main .desktop-zoom-grid{gap:24px}.story-revision main .reading-example .guided-reading-steps{grid-template-columns:1fr;gap:20px}.story-revision main .reading-example .journey-step-body{max-width:none}.story-revision main .reading-example .journey-transition-arrow{transform:none}.story-revision main .delivery-summary{grid-template-columns:1fr;gap:16px}.story-revision main .story-takeaway h3{font-size:30px}}
+@media(max-width:480px){.story-revision main .cs-facts{grid-template-columns:1fr;gap:20px}.story-revision main .story-scene{margin-bottom:32px}.story-revision main .research-methods{padding:20px}.story-revision main .research-methods dl{grid-template-columns:1fr;gap:20px}.story-revision main .finding-stories>article{grid-template-columns:28px minmax(0,1fr);gap:16px;padding:28px 0}.story-revision main .finding-number{font-size:20px}.story-revision main .finding-evidence h3{font-size:25px}.story-revision main .finding-response{padding-left:16px}.story-revision main .survey-context{padding:20px}.story-revision main .survey-stats{gap:20px}.story-revision main .survey-stats dd{font-size:42px}.story-revision main .desktop-zoom-grid{grid-template-columns:1fr;gap:28px}.story-revision main .desktop-inspection>summary{padding:16px}.story-revision main .desktop-inspection>.desktop-evidence{padding:16px 12px}.story-revision main .reading-example{padding:20px 16px}.story-revision main .delivery-summary{padding:24px 20px}.story-revision main .chapter-bridge{font-size:17px;padding-left:16px}.story-revision main .story-takeaway p:last-child{font-size:17px}}
+@media(forced-colors:active){.story-revision main :is(.research-methods,.survey-context,.source-detail,.delivery-summary,.desktop-inspection){background:Canvas;color:CanvasText;border-color:CanvasText}.story-revision main :is(.finding-response,.research-methods dl>div,.chapter-bridge){border-color:CanvasText}.story-revision main .number-reference>span{background:Highlight;color:HighlightText}.story-revision main .story-illustration img{mix-blend-mode:normal}}
