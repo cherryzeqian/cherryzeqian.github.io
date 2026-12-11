@@ -40,15 +40,22 @@
     selectTab(tabs[0]);
     // The handoff specimen performs the behavior described beside it.
     document.getElementById('focus-example')?.addEventListener('click', () => {
-      selectTab(tabs[0]);
-      tabs[0].scrollIntoView({ block: 'center', behavior: 'instant' });
-      tabs[0].focus({ preventScroll: true });
+      const target = tabs[0];
+      for (let ancestor = target.parentElement; ancestor; ancestor = ancestor.parentElement) {
+        if (ancestor.tagName === 'DETAILS') ancestor.open = true;
+      }
+      selectTab(target);
+      requestAnimationFrame(() => {
+        updateTabOrientation();
+        target.scrollIntoView({ block: 'center', behavior: 'instant' });
+        target.focus({ preventScroll: true });
+      });
     });
   }
   const chapterNavigation = document.querySelector('.chapter-nav');
   const chapterList = document.querySelector('.chapter-links');
   const contentsToggle = document.querySelector('.contents-toggle');
-  const compactContents = matchMedia('(max-width: 1100px)');
+  const compactContents = matchMedia(chapterNavigation?.classList.contains('away-reading') ? '(max-width: 0px)' : '(max-width: 1100px)');
   function setContentsOpen(open) {
     if (!chapterList || !contentsToggle) return;
     chapterList.hidden = !open;
@@ -95,26 +102,67 @@
     if (nav.top <= 1 && box.top < nav.bottom + 12 && box.bottom > nav.top) scrollBy({ top: box.top - nav.bottom - 12, behavior: 'instant' });
   });
   const sections = chapterLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  const progress = document.querySelector('.reading-progress');
+  const progress = document.querySelector('#reading-progress');
+  const readingChapter = document.querySelector('#reading-chapter');
+  const readingPercent = document.querySelector('#reading-percent');
+  let lastReadingChapter = null;
   let scheduled = false;
   function updateReadingState() {
-    const reference = Math.min(180, innerHeight * .25);
+    const reference = Math.max(144, (chapterNavigation?.offsetHeight || 0) + 28);
     let current = null;
     for (const section of sections) if (section.getBoundingClientRect().top <= reference) current = section.id;
     for (const link of chapterLinks) {
       if (link.getAttribute('href') === '#' + current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
-    if (progress) {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      progress.style.width = (max > 0 ? Math.min(100, Math.max(0, scrollY / max * 100)) : 0) + '%';
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const percent = max > 0 ? Math.min(100, Math.max(0, scrollY / max * 100)) : 0;
+    if (progress) progress.value = percent;
+    if (readingPercent) readingPercent.textContent = Math.round(percent) + '%';
+    const activeLink = chapterLinks.find(link => link.getAttribute('aria-current') === 'location');
+    if (readingChapter) readingChapter.textContent = activeLink ? activeLink.textContent.replace(/^\d+\s*/, '') : 'Introduction';
+    if (activeLink && current !== lastReadingChapter && chapterList.scrollWidth > chapterList.clientWidth) {
+      const item = activeLink.getBoundingClientRect(), track = chapterList.getBoundingClientRect();
+      if (item.left < track.left || item.right > track.right) chapterList.scrollLeft += item.left - track.left;
     }
+    lastReadingChapter = current;
     scheduled = false;
   }
   function scheduleUpdate() { if (!scheduled) { scheduled = true; requestAnimationFrame(updateReadingState); } }
   addEventListener('scroll', scheduleUpdate, { passive: true });
   addEventListener('resize', scheduleUpdate);
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleUpdate).observe(document.body);
   updateReadingState();
+  // Keep the shared header's default appearance; reflow only when its links collide.
+  const siteNavigation = document.getElementById('portfolio-nav');
+  if (siteNavigation) {
+    let navigationFrame = 0;
+    function updateSiteNavigation() {
+      navigationFrame = 0;
+      siteNavigation.removeAttribute('data-reflow');
+      const links = [...siteNavigation.querySelectorAll('a')]
+        .filter(link => link.getClientRects().length);
+      const bounds = siteNavigation.getBoundingClientRect();
+      const boxes = links.map(link => link.getBoundingClientRect());
+      const outside = boxes.some(box => box.left < bounds.left || box.right > bounds.right);
+      const collision = boxes.some((box, index) => boxes.slice(index + 1).some(other =>
+        box.left < other.right && box.right > other.left &&
+        box.top < other.bottom && box.bottom > other.top));
+      if (outside || collision) siteNavigation.setAttribute('data-reflow', 'stacked');
+    }
+    function scheduleSiteNavigation() {
+      if (!navigationFrame) navigationFrame = requestAnimationFrame(updateSiteNavigation);
+    }
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(scheduleSiteNavigation);
+      observer.observe(siteNavigation);
+      observer.observe(document.body);
+      for (const link of siteNavigation.querySelectorAll('a')) observer.observe(link);
+    }
+    addEventListener('resize', scheduleSiteNavigation);
+    document.fonts?.ready.then(scheduleSiteNavigation);
+    scheduleSiteNavigation();
+  }
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();

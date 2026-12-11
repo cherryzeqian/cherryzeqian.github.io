@@ -1,0 +1,151 @@
+/* Carter contribution-led editorial revision, 11 December 2026.
+   Craft guidance: Unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
+   Original museum design images remain unchanged. */
+.case-rebuild main{--case-rule:#ced2c9;--component-focus:#015f7b;--component-surface:#fff}
+.case-rebuild main [hidden]{display:none!important}
+.case-rebuild main :is(a,button,summary,[tabindex]):focus-visible{outline:3px solid var(--component-focus);outline-offset:4px}
+.case-rebuild main .story-opening h1{font-size:clamp(2.5rem,4.5vw,3.75rem);max-width:20ch}
+.case-rebuild main .story-opening .cs-deck{font-size:1.25rem;line-height:1.65}
+.case-rebuild main .story-opening{gap:64px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin-bottom:48px}
+.case-rebuild main .contribution-summary{border:0;border-top:3px solid var(--case-accent);padding:24px 28px}
+.case-rebuild main .contribution-summary h2{font-size:1.375rem;margin-bottom:8px}
+.case-rebuild main .visual-contribution-index a{padding:16px 0}
+.case-rebuild main .visual-contribution-index strong{font-size:1.125rem}
+.case-rebuild main .visual-contribution-index small{margin-top:4px}
+/* Chapter labels orient; original artifacts carry the visual weight. */
+.case-rebuild main .component-banner{display:block;max-width:54rem;width:100%;padding:0;margin:0 0 28px;border:0;background:transparent;color:var(--case-ink);border-radius:0}
+.case-rebuild main .component-banner .kicker{font:400 1rem/1.6 Arial,Helvetica,sans-serif;color:var(--case-accent);margin:0 0 16px;letter-spacing:0}
+.chapter-index{color:var(--case-secondary);margin-right:8px;font-variant-numeric:tabular-nums}
+.case-rebuild main .component-banner h2{font:500 clamp(2rem,3.2vw,2.75rem)/1.22 Raleway,Arial,sans-serif;letter-spacing:-.025em;max-width:29ch;margin:0;color:var(--case-ink)}
+.case-rebuild main .cs-section{padding:80px 0}
+.case-rebuild main #design{background:#fff}
+.case-rebuild main #handoff{background:#fff}
+.case-rebuild main .story-lead{max-width:68ch;margin-bottom:28px}
+.case-rebuild main .component-frame{background:#fff;border:1px solid var(--case-rule);border-radius:0;padding:28px;min-width:0}
+.case-rebuild main .component-frame--artifact{padding:24px}
+.case-rebuild main .component-frame--artifact img{height:auto}
+.case-rebuild main .component-frame figcaption{font:400 1rem/1.65 Arial,Helvetica,sans-serif;color:var(--case-secondary)}
+.case-rebuild main .visit-question-diagram{border:0;padding:28px 0;background:transparent;margin:24px 0}
+.case-rebuild main .visit-question-diagram figcaption{margin-top:24px;padding-top:16px}
+.case-rebuild main .visit-question-diagram h3{font-size:1.375rem}
+.case-rebuild main .starting-evidence{margin:40px 0;grid-template-columns:minmax(0,398px) minmax(0,1fr);gap:40px;align-items:center}
+.starting-evidence .evidence-label{display:block;margin-bottom:12px}
+.case-rebuild main .starting-evidence strong{display:block;margin-bottom:8px}
+.case-rebuild main .evidence-response-diagram>div{padding:24px 0;background:transparent;border-width:0 0 1px;gap:24px}
+.case-rebuild main .research-data-panel h3{font:500 1.375rem/1.4 Raleway,Arial,sans-serif}
+.case-rebuild main .visual-concepts article{min-height:0}
+.case-rebuild main .decision-bridge{background:transparent;border:0;border-top:1px solid var(--case-rule);padding:24px 0 0}
+.case-rebuild main .artifact-scope{font:400 1rem/1.6 Arial,Helvetica,sans-serif;color:var(--case-secondary);max-width:90ch;margin:0 0 32px}
+/* Original screen + corresponding explanations; no reconstructed museum UI. */
+.case-rebuild main .evidence-tour{background:#f1f0e9;border:1px solid var(--case-rule);margin:32px 0 40px;padding:32px;min-width:0}
+.artifact-topline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 32px;margin-bottom:28px}
+.case-rebuild main .artifact-topline h3{font:500 1.25rem/1.5 Raleway,Arial,sans-serif;margin:0;max-width:40ch}
+.case-rebuild main .artifact-topline a,.artifact-open{font:400 1rem/1.6 Arial,Helvetica,sans-serif;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.desktop-evidence-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:32px;align-items:start}
+.evidence-art{position:relative;min-width:0;isolation:isolate;background:#fff}
+.case-rebuild main .evidence-art img{display:block;width:100%;max-width:none;height:auto;margin:0;border:0;border-radius:0}
+.desktop-source-window{aspect-ratio:1823/1800;overflow:hidden;border:1px solid var(--case-rule)}
+.case-rebuild main .desktop-source-window>img{position:absolute;top:0;left:0;transform:translateY(-51.40799%)}
+.evidence-highlight{position:absolute;z-index:1;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border:2px solid transparent;pointer-events:none;transition:border-color .15s ease,background .15s ease}
+.evidence-highlight>span{position:absolute;top:0;right:0;transform:translate(20%,-25%);display:grid;place-items:center;min-width:32px;height:32px;padding:4px;background:#fff;color:#1c5369;border:2px solid #1c5369;font:400 1rem/1 Arial,Helvetica,sans-serif;border-radius:50%}
+.evidence-highlight.is-selected{border:3px solid #015f7b;background:rgba(255,255,255,.08)}
+.evidence-highlight.is-selected>span{background:#015f7b;color:#fff;border-color:#fff;outline:2px solid #015f7b}
+.case-rebuild main .evidence-notes{list-style:none;padding:0;margin:0;display:grid;gap:24px;min-width:0}
+.evidence-notes li{padding-top:16px;border-top:1px solid #b8c0b6;min-width:0}
+.case-rebuild main .evidence-notes h3{font-size:1.125rem;line-height:1.5;margin:0 0 8px}
+.case-rebuild main .evidence-notes button{display:flex;align-items:flex-start;gap:12px;text-align:left;min-height:48px;width:100%;padding:8px 0;margin:0 0 8px;background:transparent;border:0;border-radius:0;color:var(--case-ink);font:500 1.125rem/1.5 Arial,Helvetica,sans-serif;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+.evidence-notes button>span{display:grid;place-items:center;flex:0 0 32px;min-height:32px;border:1px solid #1c5369;color:#1c5369;font:400 1rem/1.5 Arial,Helvetica,sans-serif;border-radius:50%}
+.case-rebuild main .evidence-notes button:hover{text-decoration:underline;text-underline-offset:5px}
+.case-rebuild main .evidence-notes button[aria-pressed=true]{color:#1c5369;text-decoration:underline;text-underline-offset:5px}
+.case-rebuild main .evidence-notes button[aria-pressed=true]>span{background:#1c5369;color:#fff}
+.case-rebuild main .evidence-notes p{font:400 1rem/1.7 Arial,Helvetica,sans-serif;margin:0}
+.case-rebuild main .evidence-tour>figcaption{font:400 1rem/1.65 Arial,Helvetica,sans-serif;max-width:none;padding-top:24px;margin-top:28px;border-top:1px solid var(--case-rule);color:var(--case-secondary)}
+.case-rebuild main .source-to-design{border:0;border-top:1px solid var(--case-rule);border-bottom:1px solid var(--case-rule);background:transparent;margin:40px 0;padding:28px 0}
+.case-rebuild main .source-to-design .design-output{background:var(--case-paper)}
+.case-rebuild main .reading-example{margin:24px 0}
+.case-rebuild main .reading-example .proposal-journey{margin-bottom:0}
+.case-rebuild main .mobile-evidence-tour{padding:32px 48px}
+.mobile-artifacts{display:grid;grid-template-columns:repeat(2,minmax(0,398px));justify-content:center;align-items:start;gap:48px;margin:0 0 32px}
+.mobile-artifacts>div{min-width:0}
+.case-rebuild main .artifact-step{font:400 1rem/1.6 Arial,Helvetica,sans-serif;color:var(--case-accent);margin:0 0 16px}
+.mobile-source{width:100%;max-width:398px;margin-inline:auto;border:1px solid var(--case-rule)}
+.mobile-evidence-tour .evidence-notes{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.case-rebuild main .design-tradeoff{max-width:76ch;margin:32px 0;padding-left:24px;border-left:3px solid var(--case-accent)}
+.case-rebuild main .design-tradeoff h3{font-size:1.25rem}
+.case-rebuild main .design-tradeoff p{font-size:1rem}
+/* Independent ownership is stated immediately before the original handoff evidence. */
+.case-rebuild main .ownership-statement{max-width:82ch;padding:24px 28px;margin:32px 0 40px;background:var(--case-paper);border-left:3px solid var(--case-accent)}
+.case-rebuild main .ownership-statement p{margin:0 0 16px;max-width:76ch}
+.case-rebuild main .ownership-statement a{font-size:1rem}
+.case-rebuild main .annotation-rows{display:block;margin:40px 0}
+.case-rebuild main .annotation-rows>figure{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:start;background:transparent;border:0;border-top:1px solid var(--case-rule);padding:32px 0;margin:0}
+.annotation-original{min-width:0}
+.case-rebuild main .annotation-original img{display:block;width:100%;max-width:500px;height:auto;border:0}
+.case-rebuild main .annotation-rows figcaption{margin:0;padding:0;max-width:none;font-size:1rem;line-height:1.65;grid-column:auto}
+.case-rebuild main .annotation-rows figcaption h3{font:500 1.375rem/1.4 Raleway,Arial,sans-serif;margin:0 0 24px}
+.spec-reasoning{display:grid;gap:16px;font:400 1rem/1.6 Arial,Helvetica,sans-serif;margin:0 0 24px}
+.spec-reasoning>div{padding-bottom:16px;border-bottom:1px solid var(--case-rule)}
+.spec-reasoning dt{font-weight:600;color:var(--case-accent);margin-bottom:4px}
+.spec-reasoning dd{margin:0;color:var(--case-ink)}
+.case-rebuild main .annotation-rows figcaption p{font-size:1rem;line-height:1.65}
+.case-rebuild main .keyboard-purpose{margin-top:32px}
+/* Reuse accessible actions and floor states across the page. */
+.case-rebuild main .button,.case-rebuild main .case-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;max-width:100%;padding:12px 20px;border:1px solid var(--case-accent);border-radius:4px;font:400 1rem/1.5 Arial,Helvetica,sans-serif;white-space:normal;overflow-wrap:anywhere;text-align:center;text-decoration:none;background:var(--case-accent);color:#fff;transition:background .15s ease,color .15s ease}
+.case-rebuild main .button:hover,.case-rebuild main .case-btn:hover{background:var(--case-ink);border-color:var(--case-ink);color:#fff;transform:none}
+.case-rebuild main .case-btn--secondary{background:#fff;color:var(--case-accent)}
+.case-rebuild main .case-btn--secondary:hover{background:#eaf0ec;color:var(--case-accent);border-color:var(--case-accent)}
+.case-rebuild main .case-text-action{font:400 1rem/1.5 Arial,Helvetica,sans-serif;min-height:48px;text-decoration:underline;text-underline-offset:5px;color:var(--case-accent)}
+.case-rebuild main .presentation-open{margin-top:12px;width:fit-content}
+.case-rebuild main .cs-resource-links{gap:12px 24px}
+.case-rebuild main .presentation-controls{gap:12px;flex-wrap:wrap}
+.case-rebuild main .presentation-controls button,.case-rebuild main .floor-experience .floor-tabs button{min-height:48px;min-width:0;padding:12px 16px;border:1px solid var(--case-accent);border-radius:4px;font:400 1rem/1.5 Arial,Helvetica,sans-serif;background:#fff;color:var(--case-accent);white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.case-rebuild main .presentation-controls button[aria-pressed=true],.case-rebuild main .floor-experience .floor-tabs button[aria-selected=true]{background:var(--case-accent);color:#fff;border-width:2px;text-decoration:underline;text-underline-offset:5px;font-weight:400}
+.case-rebuild main .presentation-controls button:hover:not([aria-pressed=true]),.case-rebuild main .floor-experience .floor-tabs button:hover:not([aria-selected=true]){background:#eaf0ec}
+.case-rebuild main .draft-reference>summary,.case-rebuild main .map-description>summary{min-height:48px;padding:12px 4px;font:400 1rem/1.5 Arial,Helvetica,sans-serif;color:var(--case-accent);cursor:pointer}
+.case-rebuild main .map-experience>summary{padding:16px 20px;border:1px solid var(--case-accent);border-radius:4px;background:#fff}
+.case-rebuild main .annotation-card :is(button,a):focus-visible{outline:3px solid #fff;outline-offset:8px;box-shadow:0 0 0 3px var(--component-focus)}
+@media(max-width:1100px){
+ .case-rebuild main .story-opening{gap:32px}
+ .desktop-evidence-layout{grid-template-columns:minmax(0,1fr);gap:28px}
+ .desktop-evidence .evidence-notes{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .case-rebuild main .mobile-evidence-tour{padding:28px}
+ .mobile-artifacts{gap:32px}
+ .case-rebuild main .annotation-rows>figure{gap:32px}
+}
+@media(max-width:760px){
+ .case-rebuild main .story-opening{grid-template-columns:1fr;gap:32px}
+ .case-rebuild main .story-opening h1{font-size:2.5rem}
+ .case-rebuild main .cs-section{padding:56px 0}
+ .case-rebuild main .component-banner h2{font-size:1.875rem}
+ .case-rebuild main .component-frame,.case-rebuild main .evidence-tour{padding:24px}
+ .case-rebuild main .starting-evidence{grid-template-columns:1fr;gap:24px}
+ .desktop-evidence .evidence-notes,.mobile-evidence-tour .evidence-notes{grid-template-columns:1fr;gap:20px}
+ .mobile-artifacts{gap:24px}
+ .case-rebuild main .annotation-rows>figure{grid-template-columns:1fr;gap:24px}
+ .case-rebuild main .ownership-statement{padding:24px}
+}
+@media(max-width:540px){
+ .case-rebuild main .component-frame,.case-rebuild main .evidence-tour{padding:16px}
+ .case-rebuild main .component-frame--artifact{padding:16px}
+ .case-rebuild main .story-opening h1{font-size:2.25rem}
+ .case-rebuild main .contribution-summary{padding:20px}
+ .mobile-artifacts{grid-template-columns:minmax(0,398px);gap:32px}
+ .case-rebuild main .presentation-controls{width:100%}
+ .case-rebuild main .presentation-controls button{flex:1 1 10rem}
+ .case-rebuild main .source-to-design{padding:24px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ .case-rebuild main .button,.case-rebuild main .case-btn,.evidence-highlight{transition:none}
+}
+@media(forced-colors:active){
+ .case-rebuild main .component-frame,.case-rebuild main .evidence-tour,.case-rebuild main .ownership-statement{background:Canvas;color:CanvasText;border-color:CanvasText}
+ .case-rebuild main .button,.case-rebuild main .case-btn,.case-rebuild main .presentation-controls button,.case-rebuild main .floor-experience .floor-tabs button{background:ButtonFace;color:ButtonText;border-color:ButtonText}
+ .case-rebuild main .presentation-controls button[aria-pressed=true],.case-rebuild main .floor-experience .floor-tabs button[aria-selected=true]{background:Highlight;color:HighlightText;border-color:Highlight}
+ .evidence-highlight.is-selected{background:transparent;border-color:Highlight}
+ .evidence-highlight>span,.evidence-notes button>span{background:Canvas;color:CanvasText;border-color:CanvasText}
+ .evidence-highlight.is-selected>span,.case-rebuild main .evidence-notes button[aria-pressed=true]>span{background:Highlight;color:HighlightText}
+ .case-rebuild main :is(a,button,summary,[tabindex]):focus-visible{outline-color:Highlight}
+}
+/* Keep letters inside the original-screen window and separate overlapping regions. */
+.evidence-highlight>span{transform:translate(-4px,4px)}
+.desktop-evidence #desktop-B>span{left:4px;right:auto;top:48%;transform:none}

@@ -1,0 +1,626 @@
+/* Carter content in the user's Away editorial system.
+   Reference: zeqianli.site/away, editorial.css + project-typography.css, Dec 8 2026.
+   Craft guidance: Unslop by Damir Sokolovsky, CC BY 4.0. */
+:root{--case-paper:#f6f3eb;--case-ink:#302e29;--case-secondary:#635b55;--case-rule:#d6d0c4;--case-accent:#015f7b;--component-focus:#015f7b;--case-font:Raleway,Arial,Helvetica,sans-serif}
+.case-rebuild{background:#f6f3eb;color:#302e29}
+.case-rebuild main{--case-paper:#f6f3eb;--case-ink:#302e29;--case-secondary:#635b55;--case-rule:#d6d0c4;--case-accent:#015f7b;--component-focus:#015f7b;background:#f6f3eb;color:#302e29;font:400 16px/1.65 Raleway,Arial,Helvetica,sans-serif}
+.case-rebuild main :where(p,li,dt,dd,figcaption,label,input,button,nav,a,small,th,td,summary,span,strong,em,b,kbd){font-family:Raleway,Arial,Helvetica,sans-serif!important}
+.case-rebuild main :is(h1,h2,h3,h4,h5,h6){font-family:'Arial Black','Helvetica Neue',Arial,sans-serif!important;font-weight:900!important;font-style:normal;line-height:1.12;color:#302e29;overflow-wrap:break-word}
+.case-rebuild main :is(h1,h2,h3,h4,h5,h6) :is(em,strong,span,a){font-family:inherit!important;font-weight:inherit;font-style:normal}
+.case-rebuild main p{font-size:16px;line-height:1.7;color:#302e29;max-width:68ch}
+.case-rebuild main .wrap{width:min(1320px,calc(100% - 112px));max-width:none;margin-inline:auto}
+.case-rebuild main :is(a,button,summary,[tabindex]):focus-visible{outline:3px solid #015f7b;outline-offset:5px}
+.case-rebuild main .kicker{font:400 11px/1.65 Raleway,Arial,sans-serif;letter-spacing:1.1px;text-transform:uppercase;color:#302e29;margin:0 0 24px}
+/* Same two-column hero and metadata row as Away. */
+.case-rebuild main .cs-overview{padding:0 0 24px;background:#f6f3eb}
+.case-rebuild main .story-opening{display:grid;grid-template-columns:1.25fr 1fr;gap:48px 52px;padding:64px 0 24px;align-items:center;margin:0}
+.case-rebuild main .story-opening h1{font-size:clamp(46px,5.6vw,80px);line-height:1.03;letter-spacing:-3px;margin:24px 0;max-width:760px}
+.case-rebuild main .story-opening h1 br{display:block}
+.case-rebuild main .story-opening .cs-deck{font-size:18px;line-height:1.7;max-width:490px;margin:0}
+.case-rebuild main .story-opening .button{margin-top:28px}
+.case-rebuild main .hero-product{margin:0;max-width:480px;justify-self:end;position:relative;width:100%}
+.case-rebuild main .hero-product .desktop-source-window{border:0;aspect-ratio:1823/1800}
+.case-rebuild main .hero-product figcaption{display:flex;flex-direction:column;font-size:11px;line-height:1.8;color:#635b55;padding:14px 0;border-bottom:1px solid #d6d0c4;margin:0;max-width:none}
+.case-rebuild main .hero-product figcaption span:first-child{color:#015f7b}
+.case-rebuild main .cs-facts{grid-template-columns:1fr 1.25fr 1.25fr;gap:30px;width:100%;margin:16px 0 0;padding:28px 0 12px;border-top:1px solid #d6d0c4}
+.case-rebuild main .cs-facts dt{font-size:10px;line-height:1.65;text-transform:uppercase;letter-spacing:1px;margin-bottom:9px;color:#635b55}
+.case-rebuild main .cs-facts dd{font-size:13px;line-height:1.6;color:#302e29}
+/* Chapter strip duplicates Away's reading status, active underline and mobile scrolling. */
+.case-rebuild #reading-progress{appearance:none;-webkit-appearance:none;position:fixed;inset:0 0 auto;bottom:auto;width:100%;height:4px;z-index:200;border:0;background:#e5e1da;color:#015f7b;pointer-events:none}
+#reading-progress::-webkit-progress-bar{background:#e5e1da}
+#reading-progress::-webkit-progress-value{background:#015f7b}
+#reading-progress::-moz-progress-bar{background:#015f7b}
+.case-rebuild main .chapter-nav{position:sticky;top:4px;z-index:30;display:block;width:100%;max-width:none;margin:30px 0 0;padding:17px 0 0;background:#fff;border:0;border-top:1px solid #e3ded8;border-bottom:1px solid #d4ccc4;box-shadow:0 4px 12px #302e2908}
+.case-rebuild main .chapter-nav .chapter-inner{display:block;width:min(1320px,calc(100% - 64px));min-height:0;margin:0 auto;padding:0}
+.reading-status{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:14px;line-height:1.5;color:#635b55;margin-bottom:8px}
+.case-rebuild main .reading-status strong{font-weight:600;color:#015f7b;margin-left:10px;font-size:16px}
+#reading-percent{font-size:16px;font-variant-numeric:tabular-nums;color:#015f7b;font-weight:600}
+.case-rebuild main .chapter-links{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:26px;overflow-x:auto;overflow-y:hidden;width:100%;padding:0;scrollbar-width:thin;scrollbar-color:#8eb6bd transparent}
+.case-rebuild main .chapter-nav .chapter-links a{display:flex;flex-shrink:0;align-items:center;min-height:52px;white-space:nowrap;font-size:15px;line-height:1.4;text-decoration:none;border-bottom:3px solid transparent;color:#514d47;font-weight:500;padding:0}
+.case-rebuild main .chapter-links a:after{display:none}
+.case-rebuild main .chapter-nav .chapter-links a:hover{color:#015f7b}
+.case-rebuild main .chapter-nav .chapter-links a[aria-current=location]{color:#015f7b;border-bottom-color:#015f7b;font-weight:600}
+.case-rebuild main .chapter-nav .chapter-links a:focus-visible{outline-offset:-4px}
+/* Away section rhythm, typography and recommendation-heading proportions. */
+.case-rebuild main .cs-section,.case-rebuild main .cs-section:nth-of-type(even){padding:104px 0;background:#f6f3eb;border:0;border-bottom:1px solid #d6d0c4}
+.case-rebuild main .section-heading{max-width:790px;margin:0 0 48px;padding:0;background:none;border:0;display:block}
+.case-rebuild main .section-heading h2{font-size:clamp(34px,3.6vw,52px);line-height:1.08;letter-spacing:-1.7px;max-width:none;margin:24px 0 28px}
+.case-rebuild main .section-heading .kicker{color:#302e29;font-size:11px;letter-spacing:1.1px;line-height:1.65;margin:0}
+.chapter-index{color:inherit;margin-right:0}
+.case-rebuild main .cs-section .story-lead{font-size:16px;line-height:1.7;max-width:640px;margin:0 0 40px}
+.case-rebuild main .recommendation-heading{display:grid;grid-template-columns:1.3fr .7fr;gap:75px;max-width:none;margin-bottom:38px}
+.case-rebuild main .recommendation-heading h2{font-size:40px;line-height:1.12;letter-spacing:-1.2px;margin-bottom:0}
+.case-rebuild main .recommendation-heading>.story-lead{font-size:15px;line-height:1.7;color:#015f7b;padding-top:30px;margin:0;max-width:none}
+.case-rebuild main .cs-section h3{font-size:28px;line-height:1.2;letter-spacing:-.6px;margin-bottom:20px}
+.case-rebuild main .cs-section h4{font-size:20px;line-height:1.25;letter-spacing:0}
+.case-rebuild main .cs-section p{font-size:16px;line-height:1.7}
+.case-rebuild main .cs-section .cs-evidence-note{font-size:13px;line-height:1.65;color:#635b55;max-width:100ch;margin-top:24px}
+/* My role follows Away's challenge + process-rail module. */
+.process-challenge{display:grid;grid-template-columns:1fr 1.2fr;gap:26px 64px;background:none}
+.case-rebuild main .process-challenge .section-heading{margin:0}
+.case-rebuild main .process-challenge .section-heading h2{font-size:42px}
+.case-rebuild main .process-challenge .section-heading>p:last-child{font-size:16px}
+.case-rebuild main .contribution-summary{border:0;padding:0;background:transparent;min-width:0}
+.case-rebuild main .contribution-summary h2{font-size:16px;line-height:1.5;margin:0 0 24px;color:#015f7b}
+.case-rebuild main .visual-contribution-index ol{display:grid;grid-template-columns:1fr 1fr;gap:26px 36px}
+.case-rebuild main .visual-contribution-index li{border:0;padding:0;min-width:0}
+.case-rebuild main .visual-contribution-index li:last-child{grid-column:1/-1}
+.case-rebuild main .visual-contribution-index a{border-top:1px solid #d6d0c4;padding:16px 0;grid-template-columns:30px minmax(0,1fr) 20px;gap:8px 14px;background:none}
+.case-rebuild main .visual-contribution-index strong{font-size:25px;line-height:1.2;color:#302e29;font-weight:500}
+.case-rebuild main .visual-contribution-index .work-index{font-size:12px;color:#015f7b;line-height:1.65}
+.case-rebuild main .visual-contribution-index small{font-size:13px;line-height:1.7;margin-top:8px}
+.case-rebuild main .visual-contribution-index .team-boundary{font-size:14px;margin-top:24px;padding-top:22px}
+.case-rebuild main .process-challenge>.page-presentation{grid-column:1/-1;margin-top:48px;margin-bottom:0}
+/* Match Away's linear journey rows rather than a row of equal cards. */
+.case-rebuild main .visit-question-diagram{border:0;background:none;padding:0;margin:48px 0}
+.case-rebuild main .visit-question-diagram ol{display:block}
+.case-rebuild main .visit-question-diagram li{display:grid;grid-template-columns:1fr 1fr;gap:0 50px;align-items:center;padding:28px 0;border:0;border-bottom:1px solid #d6d0c4}
+.case-rebuild main .visit-stage{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;color:#015f7b;margin:0}
+.case-rebuild main .visit-question-diagram h3{font-size:32px;line-height:1.2;margin:0;max-width:none}
+.case-rebuild main .visit-question-diagram figcaption{font-size:13px;margin:20px 0 0;padding:0;border:0}
+.case-rebuild main .stakes-line{font-size:24px;line-height:1.4;letter-spacing:-.5px;color:#015f7b;margin:40px 0}
+.case-rebuild main .starting-evidence{padding:0;border:0;background:none;gap:48px;margin:64px 0;grid-template-columns:1.45fr .8fr}
+.case-rebuild main .starting-evidence img{max-width:650px;width:100%;border:0}
+.case-rebuild main .starting-evidence figcaption{font-size:15px}
+.case-rebuild main .evidence-label{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;color:#015f7b;margin-bottom:20px}
+.case-rebuild main .research-context{margin:72px 0 40px}
+.case-rebuild main .research-data-grid{grid-template-columns:.8fr 1.2fr;gap:70px}
+.case-rebuild main .research-data-panel{border:0;padding:0;background:none}
+.case-rebuild main .research-data-panel h3{font-size:26px;line-height:1.2}
+.case-rebuild main .research-data-panel .data-label{font-size:11px;letter-spacing:1.1px;line-height:1.65;text-transform:uppercase;margin-bottom:20px;color:#635b55}
+.case-rebuild main .planning-donut-layout{flex-direction:column;align-items:flex-start;gap:20px;margin-top:32px}
+.case-rebuild main .planning-donut{width:210px;height:210px;flex-basis:210px;background:conic-gradient(#015f7b 0 70%,#c7c2b8 70% 100%)}
+.case-rebuild main .planning-donut>div{width:146px;height:146px;background:#f6f3eb}
+.case-rebuild main .planning-donut strong{font-size:40px;color:#015f7b}
+.case-rebuild main .planning-key{flex-basis:auto;display:flex;flex-wrap:wrap;gap:10px 20px}
+.case-rebuild main .planning-key p{font-size:13px;margin:0}
+.case-rebuild main .planning-key strong{font-size:14px}
+.case-rebuild main .data-key{background:#015f7b}.case-rebuild main .data-key.other{background:#8d8981}
+.case-rebuild main .research-bar-track{background:#e4e4e1;height:28px}
+.case-rebuild main .research-bar-track>span{background:#8d8981}
+.case-rebuild main .access-information-bars>div:first-child .research-bar-track>span{background:#015f7b}
+.case-rebuild main .access-information-bars{margin-top:32px}
+.case-rebuild main .access-information-bars dt,.case-rebuild main .access-information-bars strong{font-size:15px}
+.case-rebuild main .research-data-panel .data-interpretation{font-size:15px;border:0;padding:0;margin-top:28px;color:#302e29}
+.case-rebuild main .research-data-panel .data-source{font-size:13px}
+.case-rebuild main .evidence-response-diagram{margin:60px 0 24px;gap:24px}
+.case-rebuild main .evidence-response-diagram>div{grid-template-columns:.8fr 32px 1.2fr;gap:32px;padding:24px 0;border-bottom:1px solid #d6d0c4;background:none}
+.case-rebuild main .evidence-response-diagram section:last-child{border-left:2px solid #015f7b;padding-left:26px}
+.case-rebuild main .evidence-response-diagram h3{font-size:23px}
+.case-rebuild main .evidence-response-diagram .evidence-origin{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;color:#015f7b;margin-bottom:14px}
+/* Away content notes and original-artifact frames, same surfaces and padding. */
+.case-rebuild main .content-note{border:1px solid #c5c3b9;border-left:3px solid #015f7b;background:#fff;padding:28px 32px;margin:26px 0;min-width:0}
+.case-rebuild main .content-note p{font-size:15px;line-height:1.85;max-width:960px;color:#292929}
+.case-rebuild main .content-box-title{font-family:Raleway,Arial,sans-serif!important;font-weight:600!important;font-size:16px!important;line-height:1.5;letter-spacing:0;color:#015f7b;margin:0 0 14px;text-transform:none}
+.case-rebuild main .content-artifact,.case-rebuild main .page-presentation{padding:26px;background:#fff;border:1px solid #cececa;min-width:0;border-radius:0}
+.case-rebuild main .evidence-tour{margin:26px 0 40px;background:#fff;padding:26px}
+.case-rebuild main .artifact-topline{margin-bottom:24px}
+.case-rebuild main .artifact-topline h3{font:600 16px/1.5 Raleway,Arial,sans-serif!important;letter-spacing:0;color:#015f7b;margin:0;max-width:none}
+.case-rebuild main .artifact-topline a,.case-rebuild main .artifact-open{font-size:13px;color:#015f7b}
+.case-rebuild main .evidence-tour>figcaption,.case-rebuild main .page-presentation figcaption{font-size:13px;line-height:1.65;color:#414141;margin-top:14px;padding-top:14px;border:0}
+.case-rebuild main .desktop-evidence-layout{grid-template-columns:1.45fr .8fr;gap:48px}
+.case-rebuild main .evidence-notes{gap:24px}
+.case-rebuild main .evidence-notes p{font-size:14px;line-height:1.8}
+.case-rebuild main .evidence-notes button{font-size:16px;line-height:1.5;color:#302e29;font-weight:500}
+.case-rebuild main .evidence-notes li{border-color:#d6d0c4}
+.case-rebuild main .evidence-notes button>span{color:#015f7b;border-color:#015f7b}
+.case-rebuild main .evidence-notes button[aria-pressed=true]{color:#015f7b}
+.case-rebuild main .evidence-notes button[aria-pressed=true]>span{background:#015f7b;color:#fff}
+.case-rebuild main .evidence-highlight>span{color:#015f7b;border-color:#015f7b}
+.case-rebuild main .evidence-highlight.is-selected{border-color:#015f7b;background:rgba(255,255,255,.08)}
+.case-rebuild main .evidence-highlight.is-selected>span{background:#015f7b;color:#fff;outline-color:#015f7b;border-color:#fff}
+.case-rebuild main .mobile-artifacts{gap:48px}
+.case-rebuild main .mobile-evidence-tour .evidence-notes{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.case-rebuild main .artifact-step{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;color:#015f7b}
+.case-rebuild main .artifact-scope{font-size:13px;line-height:1.65;color:#635b55}
+.case-rebuild main .ownership-statement p{font-size:16px}
+.case-rebuild main .annotation-rows>figure{grid-template-columns:1.2fr .8fr;gap:55px;background:none;padding:36px 0;border-color:#d6d0c4}
+.case-rebuild main .annotation-rows figcaption h3{font-size:28px;line-height:1.2;margin-bottom:24px}
+.case-rebuild main .annotation-original{background:#fff;border:1px solid #cececa;padding:26px;min-width:0}
+.case-rebuild main .annotation-original img{max-width:none}
+.case-rebuild main .spec-reasoning{font-size:14px}
+.case-rebuild main .spec-reasoning dt{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#015f7b;font-weight:600}
+.case-rebuild main .spec-reasoning dd{font-size:15px}
+.case-rebuild main .annotation-rows figcaption p{font-size:15px}
+.case-rebuild main .visual-concepts{display:block;border:0;padding:0;margin:44px 0;background:none}
+.case-rebuild main .visual-concepts article,.case-rebuild main .visual-concepts .cs-chosen{display:grid;grid-template-columns:200px 1fr .8fr;gap:16px 30px;align-items:start;background:none;border:0;border-bottom:1px solid #d6d0c4;padding:26px 0;min-height:0}
+.case-rebuild main .visual-concepts .concept-category{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#635b55;grid-column:1;grid-row:1}
+.case-rebuild main .visual-concepts .concept-symbol,.case-rebuild main .visual-concepts .concept-plan{grid-column:1;grid-row:2/4;height:64px;margin:0}
+.case-rebuild main .visual-concepts .concept-symbol svg{height:40px;width:40px;color:#015f7b}
+.case-rebuild main .visual-concepts h3{grid-column:2;grid-row:1/3;font-size:28px;line-height:1.2;margin:0}
+.case-rebuild main .visual-concepts p{grid-column:3;grid-row:1/3;font-size:14px;line-height:1.8;margin:0}
+.case-rebuild main .visual-concepts .concept-outcome{grid-column:2/4;grid-row:3;font-size:13px;color:#015f7b;align-self:end;border:0;background:none;padding:0;justify-self:start}
+.case-rebuild main .visual-concepts .cs-chosen h3{color:#015f7b}
+.case-rebuild main .visual-concepts figcaption{font-size:13px;margin-top:20px}
+.case-rebuild main .source-to-design{grid-template-columns:.7fr 40px 1.3fr;gap:25px;background:none;border:0;padding:0;margin:60px 0}
+.case-rebuild main .source-inputs h3{font-size:26px}
+.case-rebuild main .design-output{padding:38px;background:#fff;border:1px solid #cececa}
+.case-rebuild main .design-output h3{font-size:29px}
+.case-rebuild main .source-to-design figcaption{font-size:13px}
+.case-rebuild main .source-inputs li strong{font-size:15px}
+.case-rebuild main .source-inputs li span{font-size:14px}
+.case-rebuild main .proposal-journey{padding:0;background:none;border:0}
+.case-rebuild main .journey-stages{gap:32px}
+.case-rebuild main .journey-stages h4{font-size:18px}
+.case-rebuild main .journey-stages p{font-size:14px}
+.case-rebuild main .proposal-journey>h3{font-size:24px}
+.case-rebuild main .keyboard-purpose h3{font-size:28px}
+.case-rebuild main .keyboard-sequence{background:#fff;border-color:#cececa;padding:28px}
+.case-rebuild main .keyboard-sequence h4{font-size:18px}
+.case-rebuild main .keyboard-sequence p{font-size:14px}
+.case-rebuild main .keyboard-sequence figcaption{font-size:13px}
+.case-rebuild main .annotation-card{background:#fff;color:#302e29;border:1px solid #cececa;padding:28px}
+.case-rebuild main .annotation-card :is(p,dt,dd,span){color:#302e29}
+.case-rebuild main .partner-review-layout{grid-template-columns:1.2fr .8fr;gap:55px;align-items:start}
+.case-rebuild main .partner-review-layout .partner-feedback{margin:0}
+.case-rebuild main .partner-review-layout .partner-feedback h3{font-size:28px;color:#302e29}
+.case-rebuild main .seating-response{background:#fff;border:1px solid #cececa;padding:26px}
+.case-rebuild main .facility-comparison{grid-template-columns:1fr;gap:24px}
+.case-rebuild main .facility-comparison>article+article{border-left:0;border-top:1px solid #d6d0c4;padding-left:0;padding-top:24px}
+.case-rebuild main .facility-comparison h3{font-size:23px}
+.case-rebuild main .facility-comparison p{font-size:14px}
+.case-rebuild main .maintenance-workflow{background:#fff;border:1px solid #cececa;padding:26px;margin:40px 0}
+.case-rebuild main .maintenance-workflow h3{font-size:28px}
+.case-rebuild main .maintenance-workflow h4{font-size:20px}
+.case-rebuild main .maintenance-workflow p,.case-rebuild main .maintenance-workflow figcaption{font-size:14px}
+.case-rebuild main .personal-reflection{font-size:24px;line-height:1.4;color:#015f7b;margin-top:45px}
+/* The exact pill + circular-arrow action family from Away. */
+.case-rebuild main a.action-button,.case-rebuild main .button,.case-rebuild main a.case-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:52px;padding:8px 10px 8px 20px;border:1px solid #015f7b;border-radius:999px;background:transparent;color:#015f7b;text-decoration:none;font-size:14px;font-weight:500;line-height:1.4;max-width:100%;transition:background .18s,border-color .18s,color .18s;white-space:normal;overflow-wrap:anywhere}
+.case-rebuild main .action-arrow{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:#e5f0f0;color:#015f7b;font-size:18px;line-height:1}
+.case-rebuild main a.action-button--primary{background:#015f7b;color:#fff;border-color:#015f7b}
+.case-rebuild main .action-button--primary .action-arrow{background:#fff;color:#015f7b}
+.case-rebuild main a.action-button:hover,.case-rebuild main a.case-btn:hover{background:#e5f0f0;border-color:#015f7b;color:#015f7b}
+.case-rebuild main a.action-button--primary:hover{background:#00475d;border-color:#00475d;color:#fff}
+.case-rebuild main .presentation-controls button{font-size:14px;line-height:1.5;border-color:#015f7b;color:#015f7b;background:#fff;border-radius:0}
+.case-rebuild main .presentation-controls button[aria-pressed=true]{background:#015f7b;color:#fff}
+.case-rebuild main .floor-experience .floor-tabs button{font-size:16px;border-color:#015f7b;color:#015f7b;background:#fff;border-radius:0}
+.case-rebuild main .floor-experience .floor-tabs button[aria-selected=true]{background:#015f7b;color:#fff}
+.case-rebuild main .floor-experience .floor-tabs button:hover:not([aria-selected=true]),.case-rebuild main .presentation-controls button:hover:not([aria-pressed=true]){background:#eaf3f3}
+.case-rebuild main .draft-reference>summary,.case-rebuild main .map-description>summary{font-size:16px;color:#015f7b;border-color:#015f7b;background:#fff}
+.case-rebuild main .map-experience>summary{padding:12px 0;border:0;border-bottom:1px solid #d6d0c4;border-radius:0}
+.case-rebuild main .sources-section{background:#f6f3eb;border:0;padding:40px 0}
+.case-rebuild main .sources-section h2{font-size:28px}
+.case-rebuild main .sources-list a{font-size:14px;color:#015f7b}
+.case-rebuild main .credits{font-size:13px;color:#635b55}
+@media(max-width:1100px){
+ .case-rebuild main .story-opening{gap:40px 28px}.case-rebuild main .story-opening h1{font-size:58px}
+ .case-rebuild main .recommendation-heading{gap:35px}.case-rebuild main .recommendation-heading h2{font-size:34px}
+ .process-challenge{gap:30px}.case-rebuild main .research-data-grid{gap:40px}
+ .case-rebuild main .desktop-evidence-layout{gap:30px;grid-template-columns:1.2fr .8fr}
+ .case-rebuild main .annotation-rows>figure,.case-rebuild main .partner-review-layout{gap:30px}
+}
+@media(max-width:1000px){.case-rebuild main .wrap{width:calc(100% - 64px)}}
+@media(max-width:820px){
+ .case-rebuild main .cs-section{padding:75px 0}
+ .case-rebuild main .story-opening{grid-template-columns:1.1fr 1fr}.case-rebuild main .story-opening h1{font-size:48px;letter-spacing:-2px}
+ .case-rebuild main .story-opening .cs-deck{font-size:16px}
+ .case-rebuild main .cs-facts{grid-template-columns:1fr 1fr;gap:22px}
+ .case-rebuild main .chapter-nav{padding-top:14px}.case-rebuild main .chapter-nav .chapter-inner{width:calc(100% - 48px)}
+ .reading-status{font-size:13px}.case-rebuild main .reading-status strong{font-size:15px}
+ .case-rebuild main .chapter-links{justify-content:flex-start;gap:28px}.case-rebuild main .chapter-nav .chapter-links a{font-size:15px;min-height:50px}
+ .case-rebuild main .process-challenge{display:block}.case-rebuild main .process-challenge .section-heading{margin-bottom:35px}
+ .case-rebuild main .contribution-summary{margin:0 0 40px}
+ .case-rebuild main .research-data-grid{gap:32px;grid-template-columns:1fr 1.2fr}
+ .case-rebuild main .research-data-panel h3{font-size:23px}
+ .case-rebuild main .desktop-evidence-layout{grid-template-columns:1fr;gap:28px}
+ .case-rebuild main .desktop-evidence .evidence-notes{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .case-rebuild main .recommendation-heading{grid-template-columns:1fr;gap:15px}
+ .case-rebuild main .recommendation-heading>.story-lead{padding:0;max-width:650px}
+ .case-rebuild main .annotation-rows>figure{grid-template-columns:1fr 1fr}
+ .case-rebuild main .visual-concepts article,.case-rebuild main .visual-concepts .cs-chosen{grid-template-columns:150px 1fr 1fr}
+ .case-rebuild main .mobile-artifacts{gap:24px}
+}
+@media(max-width:650px){.case-rebuild main .wrap{width:calc(100% - 40px)}}
+@media(max-width:600px){
+ .case-rebuild main .cs-section{padding:62px 0}
+ .case-rebuild main .story-opening{grid-template-columns:1fr;gap:30px;padding-top:36px}
+ .case-rebuild main .story-opening h1{font-size:48px;letter-spacing:-1.8px;line-height:1.04}
+ .case-rebuild main .story-opening .cs-deck{font-size:17px}
+ .case-rebuild main .hero-product{justify-self:center;max-width:340px}
+ .case-rebuild main .hero-product figcaption{font-size:10px}
+ .case-rebuild main .cs-facts{margin-top:0;gap:22px 18px}.case-rebuild main .cs-facts dd{font-size:12px}
+ .case-rebuild main .chapter-nav .chapter-inner{width:calc(100% - 40px)}
+ .reading-status{gap:12px}.case-rebuild main .reading-status strong{margin-left:6px}.reading-status>span:first-child{max-width:calc(100% - 48px)}#reading-percent{font-size:15px}
+ .case-rebuild main .section-heading h2,.case-rebuild main .process-challenge .section-heading h2{font-size:35px}
+ .case-rebuild main .recommendation-heading h2{font-size:32px}
+ .case-rebuild main .visual-contribution-index ol{gap:20px}.case-rebuild main .visual-contribution-index strong{font-size:24px}
+ .case-rebuild main .visual-contribution-index a{gap:8px;grid-template-columns:24px minmax(0,1fr)}
+ .case-rebuild main .visual-contribution-index a>span:last-child{display:none}
+ .case-rebuild main .visit-question-diagram li{display:block;padding:26px 0}.case-rebuild main .visit-question-diagram h3{font-size:29px;margin-top:12px}
+ .case-rebuild main .starting-evidence{grid-template-columns:1fr;gap:28px;margin:60px 0}
+ .case-rebuild main .research-data-grid{grid-template-columns:1fr;gap:48px}
+ .case-rebuild main .planning-donut-layout{flex-direction:row;flex-wrap:wrap;align-items:center}
+ .case-rebuild main .research-data-panel h3{font-size:27px}
+ .case-rebuild main .evidence-response-diagram>div{grid-template-columns:1fr;gap:16px}.evidence-connector{transform:rotate(90deg)}
+ .case-rebuild main .content-note{padding:22px 20px;margin:24px 0}
+ .case-rebuild main .content-note p{font-size:14px;line-height:1.8}
+ .case-rebuild main .content-artifact,.case-rebuild main .page-presentation,.case-rebuild main .evidence-tour{padding:18px 14px}
+ .case-rebuild main .content-artifact figcaption{font-size:12px}
+ .case-rebuild main .desktop-evidence .evidence-notes,.case-rebuild main .mobile-evidence-tour .evidence-notes{grid-template-columns:1fr;gap:20px}
+ .case-rebuild main .mobile-artifacts{grid-template-columns:minmax(0,398px);gap:30px}
+ .case-rebuild main .visual-concepts article,.case-rebuild main .visual-concepts .cs-chosen{display:block;padding:24px 0}
+ .case-rebuild main .visual-concepts .concept-symbol,.case-rebuild main .visual-concepts .concept-plan{display:none}
+ .case-rebuild main .visual-concepts h3{font-size:25px;margin:12px 0}
+ .case-rebuild main .visual-concepts .concept-outcome{display:block;margin-top:16px}
+ .case-rebuild main .source-to-design{grid-template-columns:1fr;gap:20px}.case-rebuild main .source-arrow{transform:rotate(90deg)}
+ .case-rebuild main .design-output{padding:24px}
+ .case-rebuild main .annotation-rows>figure,.case-rebuild main .partner-review-layout{grid-template-columns:1fr;gap:30px}
+ .case-rebuild main .annotation-original{padding:18px 14px}
+ .case-rebuild main a.action-button{font-size:13px;gap:12px}
+ .case-rebuild main .hero .button{width:fit-content}
+ .case-rebuild main .maintenance-workflow ol{grid-template-columns:1fr;gap:24px}
+}
+@media(prefers-reduced-motion:reduce){.case-rebuild main :is(a,button,.evidence-highlight){transition:none}html{scroll-behavior:auto}}
+@media(forced-colors:active){
+ .case-rebuild main .content-note,.case-rebuild main .content-artifact,.case-rebuild main .annotation-original,.case-rebuild main .seating-response,.case-rebuild main .design-output{background:Canvas;color:CanvasText;border-color:CanvasText}
+ .case-rebuild main a.action-button,.case-rebuild main .floor-experience .floor-tabs button{background:ButtonFace;color:ButtonText;border-color:ButtonText}
+ .case-rebuild main .floor-experience .floor-tabs button[aria-selected=true]{background:Highlight;color:HighlightText}
+ .case-rebuild main :is(a,button,summary,[tabindex]):focus-visible{outline-color:Highlight}
+ .case-rebuild main .evidence-highlight.is-selected{border-color:Highlight}
+}
+/* Prevent legacy full-width chapter links and intrinsic grid sizes from changing Away’s layout. */
+.case-rebuild main .chapter-nav .chapter-links a{width:auto!important;min-width:0;max-width:none;flex:0 0 auto}
+.case-rebuild main .recommendation-heading>*,.case-rebuild main .annotation-rows>figure>*,.case-rebuild main .process-challenge>*,.case-rebuild main .story-opening>*{min-width:0}
+.case-rebuild main{overflow-wrap:anywhere}
+.case-rebuild main :is(h1,h2,h3,h4,h5,h6){overflow-wrap:anywhere}
+.case-rebuild main .cs-section .artifact-step{font-size:11px}
+.case-rebuild main .floor-titlebar{background:#015f7b}
+.case-rebuild main .floor-titlebar :is(h4,p){color:#fff}
+/* Match the reference's original-artifact title and shared footer actions. */
+.case-rebuild main .presentation-heading h2{font:600 16px/1.5 Raleway,Arial,sans-serif!important;color:#015f7b;letter-spacing:0}
+#portfolio-footer a{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 24px;min-height:48px;border:0;border-radius:999px;background:#20211e;color:#f6f3eb;font:500 13px/16px Raleway,Arial,sans-serif;text-decoration:none;overflow-wrap:anywhere;max-width:100%}
+#portfolio-footer a:before{content:'';display:block;width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#f6f3eb}
+#portfolio-footer a:hover{background:#ffc23b;color:#20211e}
+#portfolio-footer a:hover:before{background:#20211e}
+#portfolio-footer a:focus-visible{outline:3px solid #015f7b;outline-offset:6px}
+@media(max-width:600px){#portfolio-footer{flex-direction:column;gap:12px}#portfolio-footer a{width:100%}}
+@media(forced-colors:active){#portfolio-footer a{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}#portfolio-footer a:before{background:ButtonText}}
+/* Replace the previous white chapter backgrounds; white is reserved for evidence boxes. */
+.case-rebuild main :is(#design,#handoff){background:#f6f3eb}
+/* Role review: two contribution streams; mobile decisions belong to the floor-guide work. */
+.case-rebuild main .role-workstreams li:last-child{grid-column:auto}
+.case-rebuild main .role-workstreams .role-lead{font-size:12px;font-weight:600;color:#015f7b;margin:10px 0 4px}
+.case-rebuild main .role-workstreams .role-mobile-link{display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:12px 0;margin-top:12px;border:0;font-size:14px;line-height:1.6;color:#015f7b;text-decoration:underline;text-underline-offset:5px}
+.case-rebuild main .semantic-outline{padding-top:24px;margin-top:16px;border-top:1px solid #d6d0c4;font:400 14px/1.65 Raleway,Arial,sans-serif;min-width:0}
+.case-rebuild main .semantic-outline p{font-size:14px;line-height:1.65;margin:0 0 16px}
+.semantic-outline p>span{display:block;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#015f7b;margin-bottom:4px}
+.semantic-outline ul{list-style:none;padding:0;margin:0}
+.semantic-outline li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px 12px;align-items:start;margin:0 0 12px;min-width:0}
+.semantic-outline li>ul{grid-column:1/-1;padding-left:16px;border-left:1px solid #c5c3b9;margin:8px 0 0 16px}
+.case-rebuild main .semantic-outline code{font:400 14px/1.65 ui-monospace,Menlo,monospace;color:#015f7b;background:#f6f3eb;padding:0 4px;white-space:nowrap}
+.case-rebuild main .annotation-rows .annotation-source-note{font-size:12px;line-height:1.7;color:#635b55;margin-top:16px}
+.case-rebuild main .structure-evidence .annotation-original img{max-width:430px}
+.case-rebuild main .demo-scope{max-width:100%;margin:32px 0}
+@media(max-width:600px){
+ .case-rebuild main .role-workstreams ol{grid-template-columns:1fr;gap:20px}
+ .case-rebuild main .role-workstreams li:last-child{grid-column:auto}
+ .semantic-outline li>ul{padding-left:12px;margin-left:12px}
+}
+/* Five targeted panels: visitor questions, starting point, references, refinement and upkeep. */
+.case-rebuild main .planning-questions{padding:0;margin:44px 0;background:transparent;border:0}
+.case-rebuild main .planning-questions ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none;padding:0;margin:0}
+.case-rebuild main .planning-questions li{display:flex;flex-direction:column;align-items:flex-start;position:relative;padding:28px;background:#fff;border:1px solid #cececa;min-width:0}
+.planning-step{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:24px}
+.question-number{font:500 14px/1.5 Raleway,Arial,sans-serif;color:#015f7b;font-variant-numeric:tabular-nums}
+.case-rebuild main .planning-questions .visit-stage{font-size:11px;line-height:1.65;letter-spacing:1px;text-transform:uppercase;color:#635b55;margin:0}
+.planning-icon{display:grid;place-items:center;width:72px;height:72px;background:#f6f3eb;color:#015f7b;margin-bottom:24px}
+.planning-icon svg{display:block;width:40px;height:40px}
+.case-rebuild main .planning-questions h3{font-size:28px;line-height:1.18;letter-spacing:-.6px;margin:0 0 20px;max-width:none}
+.case-rebuild main .planning-questions .question-detail{font-size:14px;line-height:1.65;color:#635b55;margin:auto 0 0;padding-top:12px;border-top:1px solid #d6d0c4;width:100%}
+.case-rebuild main .planning-questions figcaption{font-size:13px;line-height:1.65;margin-top:20px;padding:0;border:0}
+/* A labelled source capture, one main finding, then the design response and its stakes. */
+.case-rebuild main .evidence-transition{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;padding:32px;background:#fff;border:1px solid #cececa;align-items:start;margin:40px 0 72px}
+.starting-capture{padding:24px;background:#f6f3eb;border:1px solid #e3ded8;min-width:0}
+.case-rebuild main .starting-capture .evidence-label{font-size:11px;line-height:1.65;letter-spacing:1px;text-transform:uppercase;margin:0 0 20px;color:#635b55}
+.case-rebuild main .starting-capture img{display:block;width:100%;max-width:398px;height:auto;margin:0 auto;border:0}
+.case-rebuild main .starting-capture .artifact-open{margin-top:16px;font-size:13px;color:#015f7b}
+.case-rebuild main .evidence-transition figcaption{margin:0;padding:0;grid-column:auto;min-width:0}
+.case-rebuild main .evidence-transition figcaption>.evidence-label{font-size:11px;letter-spacing:1px;line-height:1.65;color:#015f7b;margin:0 0 16px}
+.case-rebuild main .evidence-transition h3{font-size:32px;line-height:1.16;letter-spacing:-.8px;margin:0 0 20px}
+.case-rebuild main .evidence-transition figcaption>p:not(.evidence-label){font-size:15px;line-height:1.8}
+.starting-response{border-left:3px solid #015f7b;background:#f6f3eb;padding:16px 20px;margin:24px 0}
+.case-rebuild main .starting-response .evidence-label{font-size:11px;letter-spacing:.8px;line-height:1.65;margin:0 0 10px;color:#015f7b}
+.case-rebuild main .starting-response p:last-child{font-size:16px;line-height:1.7;margin:0;color:#302e29}
+.case-rebuild main .evidence-transition .starting-stakes{font-size:14px;line-height:1.75;color:#635b55;border-top:1px solid #d6d0c4;padding-top:20px;margin:0}
+.case-rebuild main .starting-stakes strong{display:block;font-size:14px;color:#015f7b;margin-bottom:6px}
+/* Original midpoint references carry the concept comparison. */
+.case-rebuild main .reference-concepts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;background:transparent;border:0;padding:0;margin:40px 0 32px;align-items:stretch}
+.case-rebuild main .reference-concepts article,.case-rebuild main .reference-concepts .cs-chosen{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(132px,auto) 256px auto 1fr auto;gap:20px;padding:24px;border:1px solid #cececa;background:#fff;min-height:0;min-width:0}
+.case-rebuild main .reference-concepts .cs-chosen{border:2px solid #015f7b;padding:23px}
+.case-rebuild main .reference-concepts article>*{grid-column:1/-1;grid-row:auto;min-width:0;max-width:100%}
+.case-rebuild main .reference-concepts header{margin:0}
+.case-rebuild main .reference-concepts .concept-category{font-size:11px;line-height:1.65;letter-spacing:1px;text-transform:uppercase;margin:0 0 16px;color:#635b55}
+.case-rebuild main .reference-concepts h3{font-size:28px;line-height:1.18;letter-spacing:-.5px;margin:0;color:#302e29}
+.case-rebuild main .reference-concepts .cs-chosen h3{color:#015f7b}
+.concept-reference-image{display:flex;align-items:center;justify-content:center;width:100%;height:256px;min-height:0;border:1px solid #e3ded8;background:#faf9f6;padding:12px}
+.case-rebuild main .concept-reference-image img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border:0;margin:0}
+.case-rebuild main .reference-concepts .concept-reference-credit{font-size:12px;line-height:1.75;color:#635b55;margin:0;min-height:76px}
+.concept-reference-credit span{display:block;margin-top:8px}
+.case-rebuild main .reference-concepts .concept-reference-credit a{font-size:12px;line-height:1.75;display:inline;min-height:0;color:#015f7b;text-decoration:underline;text-underline-offset:3px}
+.reference-concepts dl{display:grid;gap:20px;margin:0;padding:20px 0 0;border-top:1px solid #d6d0c4;font:400 15px/1.7 Raleway,Arial,sans-serif;align-content:start}
+.case-rebuild main .reference-concepts dt{font-size:11px;line-height:1.65;letter-spacing:.6px;text-transform:uppercase;color:#015f7b;margin-bottom:8px;font-weight:500}
+.reference-concepts dd{font-size:15px;line-height:1.7;margin:0;color:#302e29}
+.case-rebuild main .reference-concepts .concept-outcome{display:block;grid-column:1/-1;grid-row:auto;margin:0;padding:14px 0 0;border-top:1px solid #d6d0c4;background:none;font-size:14px;line-height:1.6;color:#635b55;justify-self:stretch;align-self:end}
+.case-rebuild main .reference-concepts .cs-chosen .concept-outcome{background:#015f7b;color:#fff;border:0;padding:12px 16px}
+.case-rebuild main .reference-concepts>figcaption{grid-column:1/-1;font-size:13px;line-height:1.65;margin:0;padding:0;max-width:none}
+/* A clear input-to-decision hierarchy, with the actual mobile cross-reference as an example. */
+.case-rebuild main .refinement-diagram{display:grid;grid-template-columns:minmax(0,.85fr) 56px minmax(0,1.4fr);gap:28px;align-items:start;margin:60px 0;padding:32px;background:#eeede9;border:1px solid #cececa}
+.refinement-heading{grid-column:1/-1;min-width:0;padding-bottom:24px;border-bottom:1px solid #cececa}
+.case-rebuild main .refinement-heading .kicker{font-size:11px;letter-spacing:1px;line-height:1.65;margin:0 0 16px;color:#015f7b}
+.case-rebuild main .refinement-heading h3{font-size:32px;line-height:1.15;margin:0;max-width:30ch}
+.case-rebuild main .refinement-diagram .source-inputs{min-width:0}
+.case-rebuild main .refinement-diagram .source-inputs h4{font:600 16px/1.5 Raleway,Arial,sans-serif!important;color:#635b55;letter-spacing:0;margin:0 0 24px}
+.case-rebuild main .refinement-diagram .source-inputs ul{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.case-rebuild main .refinement-diagram .source-inputs li{padding:16px;background:#fff;border:1px solid #d6d0c4;min-width:0}
+.case-rebuild main .refinement-diagram .source-inputs strong{display:block;font-size:15px;line-height:1.5;margin-bottom:8px;color:#302e29}
+.case-rebuild main .refinement-diagram .source-inputs li>span{font-size:14px;line-height:1.7;color:#635b55}
+.refinement-arrow{align-self:center;justify-self:center;font-size:32px;line-height:1;color:#015f7b;transform:none}
+.case-rebuild main .refinement-diagram .design-output{align-self:stretch;min-width:0;padding:28px;background:#fff;border:1px solid #cececa;border-top:3px solid #015f7b}
+.case-rebuild main .refinement-diagram .refinement-owner{font-size:11px;line-height:1.65;text-transform:uppercase;letter-spacing:1px;color:#015f7b;margin:0 0 16px}
+.case-rebuild main .refinement-diagram .design-output>h4{font-size:26px;line-height:1.2;letter-spacing:-.4px;margin:0 0 28px}
+.refinement-decisions{display:grid;gap:24px;padding:0;margin:0;list-style:none}
+.refinement-decisions>li{padding-top:20px;border-top:1px solid #d6d0c4;min-width:0}
+.refinement-decision-label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;margin-bottom:16px}
+.refinement-decision-label>span{font-size:12px;line-height:1.7;color:#015f7b;font-variant-numeric:tabular-nums;padding-top:2px}
+.case-rebuild main .refinement-decision-label h5{font-size:18px;line-height:1.3;letter-spacing:0;margin:0}
+.case-rebuild main .refinement-diagram .output-floor-names{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.case-rebuild main .refinement-diagram .output-floor-names>span{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border:1px solid #c5c3b9;background:#f6f3eb;color:#302e29;font-size:12px;line-height:1.5}
+.case-rebuild main .refinement-diagram .output-floor-names>.example-selected{background:#015f7b;border-color:#015f7b;color:#fff}
+.number-pair{display:grid;grid-template-columns:76px 24px minmax(0,1fr);gap:12px;align-items:center;min-width:0}
+.number-reference{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.case-rebuild main .number-pair b{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;background:#015f7b;color:#fff;border-radius:50%;font-size:15px;line-height:1;font-weight:500}
+.case-rebuild main .number-pair small{display:block;font-size:11px;line-height:1.6;color:#635b55}
+.number-pair-arrow{color:#015f7b;font-size:24px;line-height:1;text-align:center}
+.number-card{display:flex;align-items:flex-start;gap:12px;padding:16px;border:1px solid #d6d0c4;background:#faf9f6;min-width:0}
+.number-card>span{font-size:14px;line-height:1.6;min-width:0}
+.number-card small{margin-top:4px}
+.case-rebuild main .refinement-diagram .refinement-decisions p{font-size:14px;line-height:1.7;margin:0;color:#302e29}
+.case-rebuild main .refinement-diagram>figcaption{grid-column:1/-1;font-size:13px;line-height:1.7;margin:0;padding-top:24px;border-top:1px solid #cececa;max-width:none}
+/* The next iteration follows the actual final-presentation discussion. */
+.case-rebuild main .staff-update-cycle{margin:40px 0;padding:28px;background:#fff;border:1px solid #cececa}
+.case-rebuild main .staff-update-cycle .component-figure-heading{margin-bottom:28px}
+.case-rebuild main .staff-update-cycle h3{font-size:28px;line-height:1.2;margin:0}
+.case-rebuild main .staff-update-cycle ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:0;padding:0;list-style:none}
+.case-rebuild main .staff-update-cycle li{min-width:0;position:relative;padding-top:40px;padding-right:0}
+.case-rebuild main .staff-update-cycle h4{font-size:18px;line-height:1.3;margin:0 0 12px}
+.case-rebuild main .staff-update-cycle p{font-size:14px;line-height:1.7;margin:0}
+.case-rebuild main .staff-update-cycle figcaption{font-size:13px;line-height:1.7;margin-top:28px}
+.case-rebuild main .next-discussion{max-width:none;padding-top:32px}
+.case-rebuild main .next-discussion>header{max-width:790px;margin-bottom:32px}
+.case-rebuild main .next-discussion .kicker{font-size:11px;line-height:1.65;letter-spacing:1px;color:#015f7b;margin:0 0 16px}
+.case-rebuild main .next-discussion h3{font-size:32px;line-height:1.15;letter-spacing:-.8px;margin:0 0 24px}
+.case-rebuild main .next-discussion>header>p:last-child{font-size:16px;line-height:1.7;margin:0}
+.next-discussion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.next-discussion-grid article{min-width:0;padding:28px;background:#fff;border:1px solid #cececa}
+.case-rebuild main .next-discussion-grid .next-step-index{font-size:11px;line-height:1.65;letter-spacing:1px;text-transform:uppercase;color:#015f7b;margin:0 0 20px}
+.case-rebuild main .next-discussion-grid h4{font-size:24px;line-height:1.2;letter-spacing:-.4px;margin:0 0 16px}
+.case-rebuild main .next-discussion-grid p:last-child{font-size:15px;line-height:1.8;margin:0}
+.proposed-change-notice{padding:24px 28px;margin-top:28px;border:1px solid #c5c3b9;border-left:3px solid #015f7b;background:#fff}
+.case-rebuild main .proposed-change-notice p:last-child{font-size:16px;line-height:1.8;max-width:85ch;margin:0}
+@media(max-width:1100px){
+ .case-rebuild main .planning-questions li{padding:24px}.case-rebuild main .planning-questions h3{font-size:25px}
+ .case-rebuild main .refinement-diagram{padding:24px;gap:20px;grid-template-columns:minmax(0,.8fr) 32px minmax(0,1.3fr)}
+ .case-rebuild main .refinement-diagram .design-output{padding:24px}
+ .number-pair{grid-template-columns:60px 20px minmax(0,1fr);gap:8px}.number-card{padding:12px;gap:8px}
+}
+@media(max-width:1050px){
+ .case-rebuild main .reference-concepts{grid-template-columns:minmax(0,1fr);gap:24px}
+ .case-rebuild main .reference-concepts article,.case-rebuild main .reference-concepts .cs-chosen{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto auto 1fr auto;gap:20px 28px}
+ .case-rebuild main .reference-concepts article>header{grid-column:2;grid-row:1}
+ .case-rebuild main .reference-concepts article>.concept-reference-image{grid-column:1;grid-row:1/4}
+ .case-rebuild main .reference-concepts article>.concept-reference-credit{grid-column:1;grid-row:4;min-height:0}
+ .case-rebuild main .reference-concepts article>dl{grid-column:2;grid-row:2/4}
+ .case-rebuild main .reference-concepts article>.concept-outcome{grid-column:2;grid-row:4}
+}
+@media(max-width:820px){
+ .case-rebuild main .planning-questions ol{grid-template-columns:1fr;gap:20px}
+ .case-rebuild main .planning-questions li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px 24px;padding:24px}
+ .planning-step{grid-column:1/-1;margin:0 0 8px}.planning-icon{grid-column:1;grid-row:2/4;margin:0}
+ .case-rebuild main .planning-questions h3{grid-column:2;grid-row:2;font-size:27px;margin:0}
+ .case-rebuild main .planning-questions .question-detail{grid-column:2;grid-row:3;margin:0;padding-top:12px}
+ .case-rebuild main .evidence-transition{grid-template-columns:1fr;gap:28px;padding:28px}
+ .case-rebuild main .starting-capture img{max-width:398px}
+ .case-rebuild main .refinement-diagram{grid-template-columns:minmax(0,1fr);gap:24px}
+ .case-rebuild main .refinement-diagram .source-inputs ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .refinement-arrow{transform:rotate(90deg)}
+ .case-rebuild main .staff-update-cycle ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+ .case-rebuild main .next-discussion-grid h4{font-size:22px}
+}
+@media(max-width:650px){
+ .case-rebuild main .reference-concepts article,.case-rebuild main .reference-concepts .cs-chosen{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;padding:20px;gap:20px}
+ .case-rebuild main .reference-concepts article>*{grid-column:1/-1!important;grid-row:auto!important}
+ .case-rebuild main .reference-concepts h3{font-size:28px}
+ .concept-reference-image{height:240px}
+ .case-rebuild main .reference-concepts .concept-reference-credit{min-height:0}
+ .case-rebuild main .refinement-diagram .source-inputs ul{grid-template-columns:1fr;gap:12px}
+ .next-discussion-grid{grid-template-columns:1fr;gap:20px}
+}
+@media(max-width:480px){
+ .case-rebuild main .planning-questions li{grid-template-columns:48px minmax(0,1fr);gap:12px 16px;padding:20px}
+ .planning-icon{width:48px;height:48px}.planning-icon svg{width:32px;height:32px}
+ .case-rebuild main .planning-questions h3{font-size:24px}
+ .case-rebuild main .evidence-transition{padding:20px;gap:24px}.starting-capture{padding:16px}
+ .case-rebuild main .evidence-transition h3{font-size:28px}
+ .case-rebuild main .starting-response{padding:16px}
+ .case-rebuild main .refinement-diagram{padding:20px}
+ .case-rebuild main .refinement-heading h3{font-size:28px}
+ .case-rebuild main .refinement-diagram .design-output{padding:20px}
+ .case-rebuild main .refinement-diagram .design-output>h4{font-size:24px}
+ .number-pair{grid-template-columns:1fr;gap:12px;justify-items:start}.number-reference{flex-direction:row;gap:12px}
+ .number-pair-arrow{transform:rotate(90deg);margin-left:6px}.number-card{width:100%}
+ .case-rebuild main .staff-update-cycle{padding:20px}.case-rebuild main .staff-update-cycle ol{grid-template-columns:1fr;gap:24px}
+ .case-rebuild main .staff-update-cycle h3,.case-rebuild main .next-discussion h3{font-size:28px}
+ .next-discussion-grid article,.proposed-change-notice{padding:20px}
+}
+@media(forced-colors:active){
+ .case-rebuild main .planning-questions li,.case-rebuild main .evidence-transition,.starting-capture,.case-rebuild main .reference-concepts article,.case-rebuild main .reference-concepts .cs-chosen,.concept-reference-image,.case-rebuild main .refinement-diagram,.case-rebuild main .refinement-diagram .design-output,.next-discussion-grid article,.proposed-change-notice{background:Canvas;color:CanvasText;border-color:CanvasText}
+ .planning-icon,.question-number,.refinement-arrow,.number-pair-arrow{color:CanvasText;background:Canvas}
+ .case-rebuild main .reference-concepts .cs-chosen .concept-outcome,.case-rebuild main .refinement-diagram .output-floor-names>.example-selected,.case-rebuild main .number-pair b{background:Highlight;color:HighlightText}
+}
+/* A / B / C are separate design decisions, with a clear heading and body in each card. */
+.case-rebuild main .desktop-evidence .evidence-notes{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:stretch}
+.case-rebuild main .desktop-evidence .evidence-notes>li{min-width:0;margin:0;padding:20px;background:#f6f3eb;border:1px solid #d6d0c4}
+.case-rebuild main .desktop-evidence .evidence-notes button{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:44px;padding:0;margin:0;border:0;background:transparent;font-size:18px;line-height:1.4;font-weight:600;letter-spacing:0;color:#302e29;text-align:left}
+.case-rebuild main .desktop-evidence .evidence-notes button>span{width:36px;min-height:36px;flex:0 0 36px;display:grid;place-items:center;background:#fff;border:1px solid #015f7b;color:#015f7b;font-size:16px;font-weight:400;line-height:1}
+.case-rebuild main .desktop-evidence .evidence-notes>li>p{font-size:15px;line-height:1.75;color:#514d47;border-top:1px solid #d6d0c4;padding-top:16px;margin:16px 0 0;max-width:none}
+.case-rebuild main .desktop-evidence .evidence-notes .tour-fallback{font:600 18px/1.4 Raleway,Arial,sans-serif!important;letter-spacing:0;margin:0;color:#302e29}
+.case-rebuild main .desktop-evidence .evidence-notes>li:has(button[aria-pressed=true]){border-color:#015f7b;background:#fff5d6;box-shadow:inset 3px 0 0 #015f7b}
+.case-rebuild main .desktop-evidence .evidence-notes button[aria-pressed=true]{color:#015f7b}
+.case-rebuild main .desktop-evidence .evidence-notes button[aria-pressed=true]>span{color:#fff;background:#015f7b}
+@media(min-width:761px) and (max-width:1100px){
+ .case-rebuild main .desktop-evidence-layout{grid-template-columns:minmax(0,1fr);gap:28px}
+ .case-rebuild main .desktop-evidence .evidence-notes{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+}
+@media(max-width:760px){
+ .case-rebuild main .desktop-evidence .evidence-notes{grid-template-columns:minmax(0,1fr);gap:20px}
+ .case-rebuild main .desktop-evidence .evidence-notes>li{padding:20px}
+}
+@media(forced-colors:active){
+ .case-rebuild main .desktop-evidence .evidence-notes>li,.case-rebuild main .desktop-evidence .evidence-notes>li:has(button[aria-pressed=true]){background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none}
+ .case-rebuild main .desktop-evidence .evidence-notes>li>p{color:CanvasText;border-color:CanvasText}
+ .case-rebuild main .desktop-evidence .evidence-notes button,.case-rebuild main .desktop-evidence .evidence-notes button[aria-pressed=true]{color:ButtonText}
+ .case-rebuild main .desktop-evidence .evidence-notes button>span{background:Canvas;color:CanvasText;border-color:CanvasText}
+ .case-rebuild main .desktop-evidence .evidence-notes button[aria-pressed=true]>span{background:Highlight;color:HighlightText}
+}
+/* Slide-derived accents: map blue #015f7b, title-slide yellow #ffc23b. */
+:root{--case-accent:#015f7b;--component-focus:#015f7b;--carter-blue:#015f7b;--carter-yellow:#ffc23b}
+.case-rebuild main{--case-accent:#015f7b;--component-focus:#015f7b;--carter-blue:#015f7b;--carter-yellow:#ffc23b}
+.case-rebuild main :is(a,button,summary,[tabindex]):focus-visible,#portfolio-nav a:focus-visible,#portfolio-footer a:focus-visible{outline:3px solid #015f7b;outline-offset:5px}
+.case-rebuild main .annotation-card :is(button,a):focus-visible{outline:3px solid #015f7b;outline-offset:5px;box-shadow:none}
+/* Every text link has an explicit button surface; destinations remain normal links. */
+.case-rebuild main a.case-link-button{display:inline-flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:44px!important;min-width:44px!important;max-width:100%!important;width:auto!important;padding:10px 14px!important;border:1px solid #015f7b!important;border-radius:999px!important;background:#fff!important;color:#015f7b!important;font-size:14px!important;font-weight:500!important;line-height:1.5!important;text-decoration:none!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:left!important;vertical-align:middle}
+.case-rebuild main a.case-link-button .action-label{display:block!important;min-width:0;margin:0!important;padding:0!important;color:inherit!important;line-height:inherit!important}
+.case-rebuild main a.case-link-button .action-arrow{display:grid!important;place-items:center;width:28px!important;height:28px!important;min-width:28px;flex:0 0 28px;border:0;border-radius:50%;background:#e5f0f0!important;color:#015f7b!important;font-size:17px!important;line-height:1!important;margin:0!important;padding:0!important}
+.case-rebuild main a.case-link-button:hover{background:#015f7b!important;color:#fff!important;border-color:#015f7b!important;transform:none}
+.case-rebuild main a.case-link-button:hover .action-arrow{background:#ffc23b!important;color:#015f7b!important;transform:none}
+.case-rebuild main a.case-link-button.action-button--primary{background:#ffc23b!important;color:#015f7b!important;border-color:#015f7b!important}
+.case-rebuild main a.case-link-button.action-button--primary .action-arrow{background:#015f7b!important;color:#ffc23b!important}
+.case-rebuild main a.case-link-button.action-button--primary:hover{background:#015f7b!important;color:#fff!important}
+.case-rebuild main .chapter-links{gap:12px;padding-bottom:10px}
+.case-rebuild main .chapter-nav .chapter-links a.chapter-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid #015f7b;border-radius:999px;background:#fff;color:#015f7b;font-size:15px;line-height:1.4;text-decoration:none}
+.case-rebuild main .chapter-nav .chapter-links a.chapter-button[aria-current=location]{background:#ffc23b;color:#015f7b;border:2px solid #015f7b;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.case-rebuild main .chapter-nav .chapter-links a.chapter-button:hover{background:#e5f0f0;color:#015f7b}
+.case-rebuild main .chapter-nav .chapter-links a.chapter-button[aria-current=location]:hover{background:#ffc23b}
+.case-rebuild main .chapter-nav .chapter-links a:focus-visible{outline-offset:-4px}
+.case-rebuild main .role-workstreams a.role-card-button{display:grid;grid-template-columns:30px minmax(0,1fr) 20px;gap:12px;padding:20px;border:1px solid #015f7b;border-radius:4px;background:#fff;color:#015f7b;text-decoration:none;min-height:48px;height:100%}
+.case-rebuild main .role-workstreams a.role-card-button:hover{background:#eaf3f3;border-color:#015f7b}
+.case-rebuild main .role-workstreams a.role-card-button>span:last-child{color:#015f7b}
+.case-rebuild main .role-workstreams a.role-card-button .work-index{color:#015f7b}
+.case-rebuild main .concept-reference-credit{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.case-rebuild main .concept-reference-credit>span{margin-top:4px}
+.case-rebuild main .artifact-topline{align-items:center}
+.case-rebuild main .starting-capture .artifact-open{margin-top:16px}
+.case-rebuild main .source-inputs a,.case-rebuild main .sources-list li{min-width:0}
+.case-rebuild main .sources-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0}
+.case-rebuild main .sources-list a.case-link-button{width:100%!important}
+.case-rebuild main .presentation-controls button[aria-pressed=true],.case-rebuild main .floor-experience .floor-tabs button[aria-selected=true]{background:#ffc23b;color:#015f7b;border-color:#015f7b;text-decoration:underline}
+.case-rebuild main .evidence-highlight.is-selected>span,.case-rebuild main .evidence-notes button[aria-pressed=true]>span,.case-rebuild main .desktop-evidence .evidence-notes button[aria-pressed=true]>span{background:#ffc23b;color:#015f7b;border-color:#015f7b;outline-color:#015f7b}
+/* A clear, vertical reading sequence: each numbered card leads to a named next step. */
+.case-rebuild main .proposal-journey .guided-reading-steps{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:0;margin:28px 0 0;list-style:none}
+.case-rebuild main .guided-reading-steps>li{min-width:0;position:relative;margin:0;padding:0}
+.case-rebuild main .guided-reading-steps>li:after{content:none!important;display:none!important}
+.journey-step-card{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px;align-items:start;padding:28px;border:1px solid #b7cbd0;background:#fff;min-width:0}
+.journey-step-heading{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;min-width:0}
+.journey-step-number{display:grid;place-items:center;width:44px;min-height:44px;background:#ffc23b;color:#015f7b;border:1px solid #015f7b;font-size:20px;line-height:1.3;font-weight:600;font-variant-numeric:tabular-nums}
+.case-rebuild main .guided-reading-steps .journey-step-heading h4{font-size:24px;line-height:1.2;letter-spacing:-.4px;margin:4px 0 0;color:#015f7b}
+.journey-step-body{min-width:0}
+.case-rebuild main .guided-reading-steps .floor-choice-example{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.case-rebuild main .guided-reading-steps .floor-choice-example>span{display:grid;place-items:center;padding:12px 8px;font-size:14px;line-height:1.5;border-color:#015f7b;color:#015f7b;background:#fff}
+.case-rebuild main .guided-reading-steps .floor-choice-example>.example-selected{background:#015f7b;color:#fff}
+.case-rebuild main .guided-reading-steps .journey-explains{font-size:15px;line-height:1.75;margin:20px 0 0;color:#43535b}
+.case-rebuild main .guided-reading-steps .journey-map-crop{width:min(100%,320px);max-width:none;margin-inline:auto}
+.case-rebuild main .guided-reading-steps .journey-location{padding:24px;background:#f1f6f6;border:1px solid #015f7b}
+.case-rebuild main .guided-reading-steps .journey-location h5{font-size:22px;line-height:1.25;margin:0 0 16px;color:#015f7b;letter-spacing:-.4px}
+.case-rebuild main .guided-reading-steps .journey-location p{font-size:15px;line-height:1.75;margin:0}
+.journey-transition{display:flex;align-items:center;justify-content:center;gap:16px;padding:20px 0;min-width:0;color:#015f7b}
+.journey-transition-line{display:block;width:64px;height:2px;background:#91bebf;flex:0 1 64px}
+.journey-transition-label{font-size:14px;line-height:1.6;font-weight:600;color:#015f7b;white-space:nowrap}
+.journey-transition-arrow{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border:1px solid #015f7b;border-radius:50%;background:#ffc23b;color:#015f7b;font:500 26px/1 Raleway,Arial,sans-serif}
+@media(max-width:820px){
+ .journey-step-card{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px}
+ .case-rebuild main .guided-reading-steps .journey-step-heading h4{font-size:24px}
+}
+@media(max-width:600px){
+ .case-rebuild main .sources-list{grid-template-columns:minmax(0,1fr)}
+ .case-rebuild main .role-workstreams a.role-card-button{grid-template-columns:24px minmax(0,1fr) 16px;padding:16px}
+ .journey-step-card{padding:20px}
+ .case-rebuild main .guided-reading-steps .floor-choice-example{grid-template-columns:1fr}
+ .journey-transition{gap:12px;padding:16px 0}
+ .journey-transition-line{width:32px;flex-basis:32px}
+ .journey-step-heading{grid-template-columns:40px minmax(0,1fr);gap:12px}
+ .journey-step-number{width:40px;min-height:40px;font-size:18px}
+ .case-rebuild main .guided-reading-steps .journey-step-heading h4{font-size:22px}
+}
+@media(forced-colors:active){
+ .case-rebuild main a.case-link-button,.case-rebuild main .chapter-nav .chapter-links a.chapter-button,.case-rebuild main .role-workstreams a.role-card-button{background:ButtonFace!important;color:ButtonText!important;border-color:ButtonText!important}
+ .case-rebuild main a.case-link-button .action-arrow{background:Canvas!important;color:CanvasText!important}
+ .journey-step-card,.case-rebuild main .guided-reading-steps .journey-location{background:Canvas;border-color:CanvasText}
+ .journey-step-number,.journey-transition-arrow{background:Highlight;color:HighlightText;border-color:Highlight}
+ .journey-transition-line{background:CanvasText}
+}
+/* Match the slides' dark ink on yellow: blue on this yellow is below 4.5:1 for small text. */
+.case-rebuild main a.case-link-button.action-button--primary{color:#232323!important}
+.case-rebuild main a.case-link-button.action-button--primary:hover{color:#fff!important}
+.case-rebuild main a.case-link-button.action-button--primary .action-arrow{color:#fff!important}
+.case-rebuild main a.case-link-button:hover .action-arrow{color:#232323!important}
+.case-rebuild main .chapter-nav .chapter-links a.chapter-button[aria-current=location],.case-rebuild main .chapter-nav .chapter-links a.chapter-button[aria-current=location]:hover{color:#232323}
+.case-rebuild main .presentation-controls button[aria-pressed=true],.case-rebuild main .floor-experience .floor-tabs button[aria-selected=true]{color:#232323}
+.case-rebuild main .evidence-highlight.is-selected>span,.case-rebuild main .evidence-notes button[aria-pressed=true]>span,.case-rebuild main .desktop-evidence .evidence-notes button[aria-pressed=true]>span,.journey-step-number,.journey-transition-arrow{color:#232323}
+:root{--accent:#015f7b;--yellow:#ffc23b}
+body :is(a,button,summary,[tabindex]):focus-visible{outline:3px solid #015f7b;outline-offset:5px}
+.case-rebuild main .annotation-card .focus-demo button{box-shadow:none;border:2px solid #015f7b;background:#ffc23b;color:#232323;min-height:44px;padding:12px 16px}
+
+/* Original page studies, presented as automatic device previews. */
+.case-rebuild main .device-video-presentation{padding:32px;background:#fff}
+.case-rebuild main .device-video-presentation .presentation-heading{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:28px}
+.case-rebuild main .device-video-presentation .presentation-eyebrow{font:500 12px/1.5 Raleway,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#015f7b;margin:0 0 6px}
+.case-rebuild main .device-video-presentation .presentation-heading h2{font:900 clamp(20px,2vw,28px)/1.25 'Arial Black',Arial,sans-serif!important;color:#232323;max-width:none}
+.case-rebuild main .device-video-presentation .preview-playback{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:0 0 auto;min-height:44px;padding:10px 16px;border:1px solid #015f7b;border-radius:0;background:#fff;color:#015f7b;font:600 14px/1.5 Raleway,Arial,sans-serif;cursor:pointer}
+.case-rebuild main .device-video-presentation .preview-playback[hidden]{display:none}
+.case-rebuild main .device-video-presentation .preview-playback:hover{background:#ffc23b;color:#232323;border-color:#232323}
+.case-rebuild main .device-video-presentation .preview-playback:focus-visible{outline:3px solid #015f7b;outline-offset:4px}
+.case-rebuild main .device-video-presentation .playback-icon{font:700 14px/1 Arial,sans-serif;width:16px;text-align:center}
+.case-rebuild main .device-video-presentation .page-device-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,270px);gap:36px;align-items:start;background:#f4f4ef;padding:28px;min-width:0}
+.case-rebuild main .device-video-presentation .device-label{font:500 14px/1.5 Raleway,Arial,sans-serif;color:#414141;margin:0 0 14px}
+.case-rebuild main .device-video-presentation .browser-mockup{border:1px solid #859ca3;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 8px 20px #2339410d}
+.case-rebuild main .device-video-presentation .browser-toolbar{display:flex;gap:18px;align-items:center;min-height:38px;padding:10px 13px;background:#e9eef0;border-bottom:1px solid #b6c6ca}
+.case-rebuild main .device-video-presentation .browser-dots{display:flex;gap:5px;flex:none}
+.case-rebuild main .device-video-presentation .browser-dots i{display:block;width:6px;height:6px;border:1px solid #72858b;border-radius:50%}
+.case-rebuild main .device-video-presentation .browser-page-label{font:400 11px/1.5 Arial,sans-serif;color:#41535a;overflow-wrap:anywhere}
+.case-rebuild main .device-video-presentation .page-scroll-video{display:block;width:100%;height:auto;max-width:100%;background:#fff;object-fit:contain;margin:0;border:0}
+.case-rebuild main .device-video-presentation .phone-mockup{padding:0 7px;background:#232323;border:1px solid #232323;border-radius:30px;overflow:hidden;box-shadow:0 8px 20px #2339410d;max-width:270px;margin:0 auto}
+.case-rebuild main .device-video-presentation .phone-hardware{height:25px;display:flex;align-items:center;justify-content:center;gap:8px}
+.case-rebuild main .device-video-presentation .phone-hardware span{width:34px;height:4px;border-radius:4px;background:#a3abad}
+.case-rebuild main .device-video-presentation .phone-hardware i{width:5px;height:5px;border-radius:50%;background:#a3abad}
+.case-rebuild main .device-video-presentation .phone-screen{overflow:hidden;border-radius:3px;background:#fff}
+.case-rebuild main .device-video-presentation .phone-home{height:21px;display:flex;align-items:center;justify-content:center}
+.case-rebuild main .device-video-presentation .phone-home span{width:64px;height:3px;border-radius:3px;background:#a3abad}
+.case-rebuild main .device-video-presentation .presentation-open{margin-top:18px;font-size:13px}
+.case-rebuild main .device-video-presentation figcaption{max-width:84ch}
+@media(max-width:1100px){.case-rebuild main .device-video-presentation .page-device-grid{grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:24px;padding:20px}}
+@media(max-width:800px){.case-rebuild main .device-video-presentation{padding:24px 18px}.case-rebuild main .device-video-presentation .page-device-grid{grid-template-columns:minmax(0,1fr);gap:32px}.case-rebuild main .device-video-presentation .mobile-presentation{width:min(100%,270px);justify-self:center}.case-rebuild main .device-video-presentation .presentation-heading{align-items:start;flex-wrap:wrap;gap:16px}}
+@media(max-width:480px){.case-rebuild main .device-video-presentation{padding:18px 12px}.case-rebuild main .device-video-presentation .page-device-grid{padding:16px 12px}.case-rebuild main .device-video-presentation .browser-toolbar{padding:7px;gap:9px}.case-rebuild main .device-video-presentation .browser-page-label{font-size:10px}}
+@media(forced-colors:active){.case-rebuild main .device-video-presentation .preview-playback{background:ButtonFace;color:ButtonText;border-color:ButtonText}.case-rebuild main .device-video-presentation .preview-playback:focus-visible{outline-color:Highlight}.case-rebuild main .device-video-presentation :is(.browser-mockup,.phone-mockup){border:2px solid CanvasText;box-shadow:none}}
+
+/* Section scroll margins already reserve space for the sticky chapter bar. */
+html{scroll-padding-top:0}

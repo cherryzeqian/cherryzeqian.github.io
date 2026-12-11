@@ -1,27 +1,71 @@
 (() => {
   'use strict';
-  const figure = document.querySelector('.page-presentation');
+  const figure = document.querySelector('.device-video-presentation');
   if (!figure) return;
-  const controls = figure.querySelector('.presentation-controls');
-  const frames = [...figure.querySelectorAll('.original-page-viewport')];
-  let view = 'map';
-  function showView(next) {
-    view = next;
-    for (const frame of frames) {
-      const image = frame.querySelector('img');
-      const scale = image.clientWidth / Number(image.getAttribute('width'));
-      frame.scrollTop = next === 'map' ? Number(frame.dataset.mapOffset) * scale : 0;
-    }
-    for (const button of controls.querySelectorAll('button')) {
-      button.setAttribute('aria-pressed', String(button.dataset.pageView === next));
+  const videos = [...figure.querySelectorAll('.page-scroll-video')];
+  const control = figure.querySelector('.preview-playback');
+  const label = control.querySelector('.playback-label');
+  const icon = control.querySelector('.playback-icon');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const visible = new Set();
+  let wantsPlayback = !motion.matches;
+  let explicitPlay = false;
+  let destroyed = false;
+
+  const shouldPlay = video => !destroyed && wantsPlayback && !document.hidden && visible.has(video);
+  function updateLabel() {
+    label.textContent = wantsPlayback ? 'Pause previews' : 'Play previews';
+    icon.textContent = wantsPlayback ? 'Ⅱ' : '▶';
+  }
+  function sync() {
+    updateLabel();
+    for (const video of videos) {
+      if (!shouldPlay(video)) { video.pause(); continue; }
+      const attempt = video.play();
+      if (attempt) attempt.then(() => {
+        if (!shouldPlay(video)) video.pause();
+      }).catch(() => {
+        // Keep an operable native player when browser autoplay is unavailable.
+        video.controls = true;
+        if (!videos.some(item => !item.paused)) {
+          wantsPlayback = false;
+          updateLabel();
+        }
+      });
     }
   }
-  controls.hidden = false;
-  controls.addEventListener('click', event => {
-    const button = event.target.closest('button[data-page-view]');
-    if (button && controls.contains(button)) showView(button.dataset.pageView);
+  for (const video of videos) {
+    video.muted = true;
+    video.controls = false;
+    video.addEventListener('error', () => { video.controls = true; });
+  }
+  control.hidden = false;
+  control.addEventListener('click', () => {
+    wantsPlayback = !wantsPlayback;
+    explicitPlay = wantsPlayback;
+    sync();
   });
-  for (const image of figure.querySelectorAll('img')) image.addEventListener('load', () => showView(view));
-  addEventListener('resize', () => showView(view));
-  requestAnimationFrame(() => showView(view));
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      sync();
+    }, { threshold: 0.1 });
+    videos.forEach(video => observer.observe(video));
+  } else {
+    // Older browsers get deliberate playback through the same control.
+    videos.forEach(video => visible.add(video));
+    wantsPlayback = false;
+  }
+  motion.addEventListener('change', () => {
+    if (motion.matches) { wantsPlayback = false; explicitPlay = false; }
+    else if (!explicitPlay) wantsPlayback = false;
+    sync();
+  });
+  document.addEventListener('visibilitychange', sync);
+  addEventListener('pagehide', () => { destroyed = true; videos.forEach(video => video.pause()); });
+  addEventListener('pageshow', () => { destroyed = false; sync(); });
+  sync();
 })();
